@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
+from .models import ContactMessage
 from .widgets import (
     MduiEmailInput,
     MduiPasswordInput,
@@ -115,60 +116,44 @@ class LoginForm(AuthenticationForm):
     }
 
 
-class ContactForm(forms.Form):
-    """Contact form rendered on the contact page."""
-
-    name = forms.CharField(
-        label='نام و نام خانوادگی',
-        max_length=120,
-        widget=MduiTextInput(attrs={
-            'label': 'نام و نام خانوادگی',
-            'icon': 'person',
-            'placeholder': 'نام خود را وارد کنید',
-            'autocomplete': 'name',
-        }),
-    )
-    email = forms.EmailField(
-        label='ایمیل',
-        widget=MduiEmailInput(attrs={
-            'label': 'ایمیل',
-            'icon': 'mail',
-            'placeholder': 'you@example.com',
-            'autocomplete': 'email',
-        }),
-    )
-    phone = forms.CharField(
-        label='شماره تماس (اختیاری)',
-        max_length=20,
-        required=False,
-        widget=MduiTextInput(attrs={
-            'label': 'شماره تماس (اختیاری)',
-            'icon': 'call',
-            'placeholder': '۰۹۱۲۱۲۳۴۵۶۷',
-            'autocomplete': 'tel',
-            'inputmode': 'tel',
-        }),
-    )
-    subject = forms.CharField(
-        label='موضوع',
-        max_length=160,
-        widget=MduiTextInput(attrs={
-            'label': 'موضوع',
-            'icon': 'sell',
-            'placeholder': 'موضوع پیام شما',
-        }),
-    )
-    message = forms.CharField(
-        label='متن پیام',
-        widget=MduiTextarea(attrs={
-            'label': 'متن پیام',
-            'icon': 'chat',
-            'placeholder': 'پیام خود را بنویسید...',
-            'rows': '5',
-            'autosize': 'true',
-            'max-rows': '10',
-        }),
-    )
+class ContactForm(forms.ModelForm):
+    class Meta:
+        model = ContactMessage
+        fields = ('name', 'email', 'phone', 'subject', 'message')
+        widgets = {
+            'name': MduiTextInput(attrs={
+                'label': 'نام و نام خانوادگی',
+                'icon': 'person',
+                'placeholder': 'نام خود را وارد کنید',
+                'autocomplete': 'name',
+            }),
+            'email': MduiEmailInput(attrs={
+                'label': 'ایمیل',
+                'icon': 'mail',
+                'placeholder': 'you@example.com',
+                'autocomplete': 'email',
+            }),
+            'phone': MduiTextInput(attrs={
+                'label': 'شماره تماس (اختیاری)',
+                'icon': 'call',
+                'placeholder': '۰۹۱۲۱۲۳۴۵۶۷',
+                'autocomplete': 'tel',
+                'inputmode': 'tel',
+            }),
+            'subject': MduiTextInput(attrs={
+                'label': 'موضوع',
+                'icon': 'sell',
+                'placeholder': 'موضوع پیام شما',
+            }),
+            'message': MduiTextarea(attrs={
+                'label': 'متن پیام',
+                'icon': 'chat',
+                'placeholder': 'پیام خود را بنویسید...',
+                'rows': '5',
+                'autosize': 'true',
+                'max-rows': '10',
+            }),
+        }
 
     def clean_phone(self):
         phone = self.cleaned_data.get('phone', '').strip()

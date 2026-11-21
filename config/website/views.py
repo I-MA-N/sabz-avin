@@ -18,8 +18,20 @@ def about(request):
 
 
 def contact(request):
-    """Contact page with the message form."""
-    form = ContactForm()
+    """Contact page with the message submission form."""
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                'پیام شما با موفقیت ثبت شد. همکاران ما در اولین فرصت با شما تماس می‌گیرند.',
+            )
+            return redirect('website:contact')
+        messages.error(request, 'لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید.')
+    else:
+        form = ContactForm()
+
     return render(request, 'website/contact.html', {'page': 'contact', 'form': form})
 
 
