@@ -1,15 +1,37 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from .forms import ContactForm, LoginForm, RegisterForm
+from .models import Product
 
 
 def home(request):
     """Home page."""
     return render(request, 'website/home.html', {'page': 'home'})
+
+
+def product_list(request):
+    """List all active products."""
+    products = Product.objects.filter(is_active=True)
+    return render(
+        request,
+        'website/products.html',
+        {'page': 'products', 'products': products},
+    )
+
+
+def product_detail(request, pk):
+    """Show a single active product."""
+    product = get_object_or_404(Product, pk=pk, is_active=True)
+    return render(
+        request,
+        'website/product_detail.html',
+        {'page': 'products', 'product': product},
+    )
 
 
 def about(request):

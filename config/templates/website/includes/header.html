@@ -18,6 +18,10 @@
   <mdui-divider></mdui-divider>
 
   <mdui-list>
+    <mdui-list-item href="{% url 'website:product_list' %}" {% if page == 'products' %}active{% endif %}>
+      محصولات
+      <mdui-icon slot="icon" name="local_florist"></mdui-icon>
+    </mdui-list-item>
     <mdui-list-item href="{% url 'website:about' %}" {% if page == 'about' %}active{% endif %}>
       درباره ما
       <mdui-icon slot="icon" name="info"></mdui-icon>
@@ -76,6 +80,7 @@
   <div class="bar-spacer"></div>
 
   <nav class="desktop-nav" aria-label="منوی اصلی">
+    <mdui-button variant="text" href="{% url 'website:product_list' %}">محصولات</mdui-button>
     <mdui-button variant="text" href="{% url 'website:about' %}">درباره ما</mdui-button>
     <mdui-button variant="text" href="{% url 'website:contact' %}">تماس با ما</mdui-button>
   </nav>

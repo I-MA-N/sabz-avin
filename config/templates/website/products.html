@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}محصولات{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <span class="eyebrow">
+    <mdui-icon name="local_florist"></mdui-icon>
+    فروشگاه سبزآوین
+  </span>
+  <h1>محصولات ما</h1>
+  <p>
+    گل و گیاهان دارویی، دمنوش‌ها و ملزومات نگهداری گیاه؛ تهیه‌شده مستقیم از
+    باغ‌داران و کشاورزان. برای مشاهده جزئیات، روی هر محصول کلیک کنید.
+  </p>
+</header>
+
+{% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+      {% include 'website/includes/product_card.html' %}
+    {% endfor %}
+  </div>
+{% else %}
+  <mdui-card class="empty-state" variant="outlined">
+    <mdui-icon name="local_florist"></mdui-icon>
+    <h2>هنوز محصولی ثبت نشده است</h2>
+    <p>محصولات جدید به‌زودی در این بخش نمایش داده می‌شوند.</p>
+    <mdui-button variant="tonal" href="{% url 'website:contact' %}">
+      <mdui-icon slot="icon" name="call"></mdui-icon>
+      تماس با ما
+    </mdui-button>
+  </mdui-card>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% load site_tags %}
+<mdui-card
+  class="product-card"
+  variant="elevated"
+  clickable
+  href="{% url 'website:product_detail' product.pk %}"
+>
+  <div class="product-visual" aria-hidden="true">
+    <mdui-icon name="{{ product.icon }}"></mdui-icon>
+  </div>
+  <div class="product-body">
+    <span class="product-category">{{ product.get_category_display }}</span>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.short_description }}</p>
+    <div class="product-foot">
+      <div class="product-price">
+        <strong>{{ product.price|persian_digits }}</strong>
+        <span>تومان</span>
+        <small>/ {{ product.unit }}</small>
+      </div>
+      <span class="product-more">
+        جزئیات
+        <mdui-icon name="arrow_back"></mdui-icon>
+      </span>
+    </div>
+  </div>
+</mdui-card>

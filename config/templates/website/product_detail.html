@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load site_tags %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+  <div class="product-detail-visual" aria-hidden="true">
+    <mdui-icon name="{{ product.icon }}"></mdui-icon>
+  </div>
+
+  <div class="product-detail-info">
+    <div class="product-detail-top">
+      <mdui-chip>{{ product.get_category_display }}</mdui-chip>
+      <a class="product-back" href="{% url 'website:product_list' %}">
+        <mdui-icon name="arrow_forward"></mdui-icon>
+        بازگشت به محصولات
+      </a>
+    </div>
+
+    <h1>{{ product.name }}</h1>
+    <p class="product-detail-lead">{{ product.short_description }}</p>
+
+    <div class="product-detail-price">
+      <strong>{{ product.price|persian_digits }}</strong>
+      <span>تومان</span>
+      <small>/ {{ product.unit }}</small>
+    </div>
+
+    <mdui-divider></mdui-divider>
+
+    <div class="product-detail-description">
+      {{ product.description|linebreaks }}
+    </div>
+
+    <div class="product-detail-actions">
+      <mdui-button href="{% url 'website:contact' %}">
+        <mdui-icon slot="icon" name="call"></mdui-icon>
+        سفارش و مشاوره
+      </mdui-button>
+      <mdui-button variant="text" href="{% url 'website:product_list' %}">
+        مشاهده سایر محصولات
+        <mdui-icon slot="end-icon" name="arrow_back"></mdui-icon>
+      </mdui-button>
+    </div>
+  </div>
+</section>
+{% endblock %}
