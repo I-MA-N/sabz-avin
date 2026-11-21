@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}پنل کاربری{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <span class="eyebrow">
+    <mdui-icon name="account_circle"></mdui-icon>
+    پنل کاربری
+  </span>
+  <h1>سلام {{ user.first_name|default:user.username }}!</h1>
+  <p>به حساب کاربری خود در سبزآوین خوش آمدید.</p>
+</header>
+
+<div class="dashboard-grid">
+  <mdui-card class="dashboard-card" variant="elevated">
+    <span class="feature-icon"><mdui-icon name="badge"></mdui-icon></span>
+    <h2>اطلاعات حساب</h2>
+    <ul class="detail-list">
+      <li><span>نام کاربری</span><strong>{{ user.username }}</strong></li>
+      <li><span>نام و نام خانوادگی</span><strong>{{ user.get_full_name|default:'ثبت نشده' }}</strong></li>
+      <li><span>ایمیل</span><strong>{{ user.email|default:'ثبت نشده' }}</strong></li>
+      <li><span>تاریخ عضویت</span><strong>{{ user.date_joined|date:'Y/m/d' }}</strong></li>
+    </ul>
+  </mdui-card>
+
+  <mdui-card class="dashboard-card" variant="filled">
+    <span class="feature-icon"><mdui-icon name="shopping_bag"></mdui-icon></span>
+    <h2>سفارش‌ها</h2>
+    <p>در حال حاضر سفارشی برای نمایش وجود ندارد. برای ثبت سفارش با ما تماس بگیرید.</p>
+    <mdui-button href="{% url 'website:contact' %}">
+      <mdui-icon slot="icon" name="call"></mdui-icon>
+      ثبت سفارش
+    </mdui-button>
+  </mdui-card>
+
+  <mdui-card class="dashboard-card" variant="outlined">
+    <span class="feature-icon"><mdui-icon name="support_agent"></mdui-icon></span>
+    <h2>پشتیبانی</h2>
+    <p>برای مشاوره نگهداری گیاه یا پیگیری سفارش، با واحد پشتیبانی در تماس باشید.</p>
+    <mdui-button variant="outlined" href="{% url 'website:contact' %}">
+      <mdui-icon slot="icon" name="chat"></mdui-icon>
+      ارتباط با پشتیبانی
+    </mdui-button>
+  </mdui-card>
+</div>
+{% endblock %}

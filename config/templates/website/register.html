@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ثبت‌نام{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <mdui-card class="auth-card" variant="elevated">
+    <div class="auth-head">
+      <span class="auth-icon"><mdui-icon name="person_add"></mdui-icon></span>
+      <h1>ساخت حساب کاربری</h1>
+      <p>
+        با ثبت‌نام در سبزآوین، سفارش‌های خود را ساده‌تر پیگیری کنید و از
+        تخفیف‌های ویژه مشتریان عضو باخبر شوید.
+      </p>
+    </div>
+
+    <form method="post" action="{% url 'website:register' %}" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-alert">
+          <mdui-icon name="error"></mdui-icon>
+          <span>{{ form.non_field_errors|striptags }}</span>
+        </div>
+      {% endif %}
+
+      <div class="form-row">
+        {% for field in form %}
+          <div class="form-field">
+            {{ field }}
+            {% if field.help_text %}
+              <div class="field-help">{{ field.help_text }}</div>
+            {% endif %}
+            {% for error in field.errors %}
+              <div class="field-error">
+                <mdui-icon name="error"></mdui-icon>
+                {{ error }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <mdui-button type="submit" full-width class="submit-button">
+        <mdui-icon slot="icon" name="how_to_reg"></mdui-icon>
+        ثبت‌نام و ورود
+      </mdui-button>
+
+      <p class="form-note">
+        <mdui-icon name="verified_user"></mdui-icon>
+        با ثبت‌نام، قوانین و سیاست حفظ حریم خصوصی سبزآوین را می‌پذیرید.
+      </p>
+    </form>
+
+    <mdui-divider></mdui-divider>
+
+    <p class="auth-alt">
+      قبلاً حساب دارید؟
+      <a href="{% url 'website:login' %}">وارد شوید</a>
+    </p>
+  </mdui-card>
+
+  <aside class="auth-side">
+    <span class="eyebrow">
+      <mdui-icon name="local_florist"></mdui-icon>
+      عضویت در سبزآوین
+    </span>
+    <h2>مزایای حساب کاربری</h2>
+    <ul class="benefit-list">
+      <li>
+        <mdui-icon name="check_circle"></mdui-icon>
+        <div>
+          <strong>پیگیری آسان سفارش‌ها</strong>
+          <span>تاریخچه خرید و وضعیت ارسال در یک نگاه.</span>
+        </div>
+      </li>
+      <li>
+        <mdui-icon name="check_circle"></mdui-icon>
+        <div>
+          <strong>قیمت ویژه اعضا</strong>
+          <span>تخفیف‌های اختصاصی برای خرید خرده و عمده.</span>
+        </div>
+      </li>
+      <li>
+        <mdui-icon name="check_circle"></mdui-icon>
+        <div>
+          <strong>مشاوره نگهداری گیاه</strong>
+          <span>راهنمای آبیاری و نور متناسب با گیاه شما.</span>
+        </div>
+      </li>
+    </ul>
+    <div class="auth-side-note">
+      <mdui-icon name="lock"></mdui-icon>
+      <span>اطلاعات حساب شما به‌صورت امن نگهداری می‌شود.</span>
+    </div>
+  </aside>
+</div>
+{% endblock %}

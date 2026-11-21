@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ورود{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <mdui-card class="auth-card" variant="elevated">
+    <div class="auth-head">
+      <span class="auth-icon"><mdui-icon name="login"></mdui-icon></span>
+      <h1>ورود به حساب کاربری</h1>
+      <p>برای پیگیری سفارش‌ها و استفاده از امکانات اعضا وارد شوید.</p>
+    </div>
+
+    <form method="post" action="{% url 'website:login' %}" novalidate>
+      {% csrf_token %}
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+
+      {% if form.non_field_errors %}
+        <div class="form-alert">
+          <mdui-icon name="error"></mdui-icon>
+          <span>{{ form.non_field_errors|striptags }}</span>
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="form-field">
+          {{ field }}
+          {% if field.help_text %}
+            <div class="field-help">{{ field.help_text }}</div>
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="field-error">
+              <mdui-icon name="error"></mdui-icon>
+              {{ error }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <div class="form-between">
+        <span class="form-hint">
+          <mdui-icon name="lock"></mdui-icon>
+          ورود امن با رمز عبور
+        </span>
+        <a href="{% url 'website:contact' %}">رمز عبور را فراموش کرده‌اید؟</a>
+      </div>
+
+      <mdui-button type="submit" full-width class="submit-button">
+        <mdui-icon slot="icon" name="login"></mdui-icon>
+        ورود به سایت
+      </mdui-button>
+    </form>
+
+    <mdui-divider></mdui-divider>
+
+    <p class="auth-alt">
+      هنوز حساب کاربری ندارید؟
+      <a href="{% url 'website:register' %}">ثبت‌نام کنید</a>
+    </p>
+  </mdui-card>
+
+  <aside class="auth-side">
+    <span class="eyebrow">
+      <mdui-icon name="eco"></mdui-icon>
+      به سبزآوین خوش آمدید
+    </span>
+    <h2>طبیعت، نزدیک‌تر از همیشه</h2>
+    <p class="auth-side-text">
+      در سبزآوین گیاهان دارویی و گل‌های زینتی را مستقیم از کشاورز تهیه می‌کنیم.
+      با ورود به حساب کاربری، سفارش‌های قبلی خود را ببینید و از پیشنهادهای
+      ویژه اعضا استفاده کنید.
+    </p>
+    <div class="auth-quote">
+      <mdui-icon name="format_quote"></mdui-icon>
+      <p>هر گیاه، یک قصه از خاک و نور و صبر است.</p>
+    </div>
+    <div class="auth-side-note">
+      <mdui-icon name="support_agent"></mdui-icon>
+      <span>نیاز به کمک دارید؟ با واحد پشتیبانی تماس بگیرید.</span>
+    </div>
+  </aside>
+</div>
+{% endblock %}
