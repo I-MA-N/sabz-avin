@@ -1,0 +1,5 @@
+<mdui-text-field
+  name="{{ widget.name }}"
+  {% if widget.value != None %}value="{{ widget.value|stringformat:'s' }}"{% endif %}
+  {% include "django/forms/widgets/attrs.html" %}
+>{% if widget.mdui_icon %}<mdui-icon slot="icon" name="{{ widget.mdui_icon }}"></mdui-icon>{% endif %}</mdui-text-field>

@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">
+      <mdui-icon name="eco"></mdui-icon>
+      از دل طبیعت، بی‌واسطه تا خانه شما
+    </span>
+    <h1>گل و گیاهان دارویی، مستقیم از باغ و مزرعه</h1>
+    <p class="hero-text">
+      سبزآوین یک فروشگاه تخصصی گل و گیاهان دارویی است که از سال ۱۳۹۶ فعالیت خود را
+      آغاز کرده. ما گیاهان را مستقیم از باغ‌داران و کشاورزان مناطق مختلف ایران تهیه
+      می‌کنیم و بدون واسطه به دست شما می‌رسانیم؛ نتیجه‌اش گیاه تازه‌تر، کیفیت
+      مطمئن‌تر و قیمتی بسیار پایین‌تر از بازار است.
+    </p>
+    <div class="hero-actions">
+      <mdui-button href="{% url 'website:contact' %}" class="cta-button">
+        <mdui-icon slot="icon" name="call"></mdui-icon>
+        تماس با ما
+      </mdui-button>
+      <mdui-button variant="outlined" href="{% url 'website:register' %}">
+        <mdui-icon slot="icon" name="person_add"></mdui-icon>
+        عضویت در سایت
+      </mdui-button>
+    </div>
+    <div class="hero-points">
+      <span><mdui-icon name="check_circle"></mdui-icon> تأمین مستقیم</span>
+      <span><mdui-icon name="check_circle"></mdui-icon> فروش عمده و خرده</span>
+      <span><mdui-icon name="check_circle"></mdui-icon> ارسال به سراسر کشور</span>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-circle hero-circle-lg">
+      <mdui-icon name="local_florist"></mdui-icon>
+    </div>
+    <div class="hero-circle hero-circle-sm">
+      <mdui-icon name="spa"></mdui-icon>
+    </div>
+    <div class="hero-circle hero-circle-xs">
+      <mdui-icon name="water_drop"></mdui-icon>
+    </div>
+  </div>
+</section>
+
+<section class="stats-strip" aria-label="آمار فروشگاه">
+  <div class="stat">
+    <strong>+۱۲۰۰</strong>
+    <span>مشتری وفادار</span>
+  </div>
+  <div class="stat">
+    <strong>۱۵۰+</strong>
+    <span>گونه گل و گیاه</span>
+  </div>
+  <div class="stat">
+    <strong>۹</strong>
+    <span>استان تأمین‌کننده</span>
+  </div>
+  <div class="stat">
+    <strong>۷</strong>
+    <span>سال تجربه</span>
+  </div>
+</section>
+
+<section class="section story-grid">
+  <div class="story-text">
+    <span class="section-eyebrow">داستان ما</span>
+    <h2>از یک گلخانه کوچک تا فروشگاه سراسری</h2>
+    <p>
+      کار ما با یک گلخانه کوچک پرورش گل در حاشیه شهر شروع شد. کم‌کم به دلیل
+      استقبال مشتریان، دامنه کارمان را گسترش دادیم و امروز در کنار گل‌های
+      آپارتمانی و فضای باز، گیاهان دارویی، دمنوش‌های گیاهی، عرقیات سنتی و
+      ملزومات نگهداری گیاهان را نیز عرضه می‌کنیم.
+    </p>
+    <p>
+      باور ما این است که گیاه خوب، از خاک خوب و دست‌های صبور کشاورز شروع می‌شود.
+      به همین دلیل با کشاورزان و باغ‌داران محلی قرارداد مستقیم می‌بندیم،
+      محصول را در محل برداشت بررسی می‌کنیم و پس از خشک‌کردن و بسته‌بندی
+      بهداشتی، آن را به دست شما می‌رسانیم.
+    </p>
+    <div class="story-tags">
+      <mdui-chip>گیاهان دارویی</mdui-chip>
+      <mdui-chip>گل آپارتمانی</mdui-chip>
+      <mdui-chip>دمنوش گیاهی</mdui-chip>
+      <mdui-chip>عرقیات سنتی</mdui-chip>
+    </div>
+  </div>
+
+  <mdui-card class="story-card" variant="filled">
+    <div class="story-card-icon">
+      <mdui-icon name="agriculture"></mdui-icon>
+    </div>
+    <h3>همه‌چیز از مزرعه شروع می‌شود</h3>
+    <p>
+      هر محصول ما شناسنامه دارد: منطقه کشت، زمان برداشت و شیوه خشک‌کردن آن
+      مشخص است. این شفافیت، دلیل اصلی کیفیت یکنواخت محصولات سبزآوین است.
+    </p>
+    <mdui-divider></mdui-divider>
+    <ul class="mini-list">
+      <li><mdui-icon name="verified"></mdui-icon> بدون واسطه و بدون انبار واسطه‌ها</li>
+      <li><mdui-icon name="eco"></mdui-icon> برداشت در فصل مناسب</li>
+      <li><mdui-icon name="inventory_2"></mdui-icon> بسته‌بندی بهداشتی و مقاوم</li>
+    </ul>
+  </mdui-card>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="section-eyebrow">چرا سبزآوین؟</span>
+    <h2>چهار دلیل ساده برای خرید از ما</h2>
+    <p>
+      ما فقط فروشنده نیستیم؛ بخشی از مسیر تولید تا مصرف هستیم و همین موضوع
+      تفاوت اصلی ما با فروشگاه‌های واسطه‌ای است.
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <mdui-card class="feature-card" variant="elevated">
+      <span class="feature-icon"><mdui-icon name="local_shipping"></mdui-icon></span>
+      <h3>تأمین مستقیم و بی‌واسطه</h3>
+      <p>
+        محصول را مستقیماً از کشاورز و باغ‌دار می‌خریم؛ بدون دلال، بدون انبار
+        میانی و بدون هزینه‌های اضافی. همین موضوع قیمت نهایی را پایین می‌آورد.
+      </p>
+    </mdui-card>
+
+    <mdui-card class="feature-card" variant="elevated">
+      <span class="feature-icon"><mdui-icon name="storefront"></mdui-icon></span>
+      <h3>عمده و خرده، هر دو</h3>
+      <p>
+        برای فروشگاه‌ها، عطاری‌ها و کافه‌ها فروش عمده با قیمت ویژه داریم و
+        برای مصرف‌کنندگان خانگی هم بسته‌های خرده‌فروشی متناسب با نیاز.
+      </p>
+    </mdui-card>
+
+    <mdui-card class="feature-card" variant="elevated">
+      <span class="feature-icon"><mdui-icon name="verified"></mdui-icon></span>
+      <h3>تضمین کیفیت و اصالت</h3>
+      <p>
+        هر محصول قبل از بسته‌بندی از نظر ظاهر، بو، رطوبت و سلامت بررسی می‌شود.
+        اگر محصولی با توضیحات ما مطابقت نداشت، آن را باز می‌گردانیم.
+      </p>
+    </mdui-card>
+
+    <mdui-card class="feature-card" variant="elevated">
+      <span class="feature-icon"><mdui-icon name="support_agent"></mdui-icon></span>
+      <h3>مشاوره تخصصی نگهداری</h3>
+      <p>
+        در انتخاب گیاه مناسب خانه یا محل کارتان کمک می‌گیرید و راهنمای
+        آبیاری، نور و نگهداری را رایگان از کارشناسان ما دریافت می‌کنید.
+      </p>
+    </mdui-card>
+  </div>
+</section>
+
+<section class="section price-section">
+  <mdui-card class="price-card" variant="outlined">
+    <div class="price-content">
+      <span class="section-eyebrow">شفاف درباره قیمت</span>
+      <h2>چرا قیمت‌های ما پایین‌تر از بازار است؟</h2>
+      <p>
+        در بازار گل و گیاه، هر واسطه یک سود به قیمت نهایی اضافه می‌کند.
+        ما این زنجیره را کوتاه کرده‌ایم: محصول از مزرعه به بسته‌بندی و
+        سپس به دست شما می‌رسد. به همین دلیل، حتی با کیفیت بالاتر،
+        قیمت ما به‌طور محسوس کمتر از فروشگاه‌های معمول است.
+      </p>
+      <ul class="check-list">
+        <li>
+          <mdui-icon name="check_circle"></mdui-icon>
+          <div>
+            <strong>حذف واسطه‌ها</strong>
+            <span>خرید مستقیم از تولیدکننده، بدون کمیسیون و دلال.</span>
+          </div>
+        </li>
+        <li>
+          <mdui-icon name="check_circle"></mdui-icon>
+          <div>
+            <strong>خرید در حجم بالا</strong>
+            <span>خرید عمده از کشاورز، هزینه تمام‌شده هر واحد را کاهش می‌دهد.</span>
+          </div>
+        </li>
+        <li>
+          <mdui-icon name="check_circle"></mdui-icon>
+          <div>
+            <strong>بسته‌بندی در محل تأمین</strong>
+            <span>حذف مرحله‌های اضافی جابه‌جایی و انبارداری.</span>
+          </div>
+        </li>
+        <li>
+          <mdui-icon name="check_circle"></mdui-icon>
+          <div>
+            <strong>فروش خرده با همان قیمت منصفانه</strong>
+            <span>مشتری خانگی هم از مزیت خرید مستقیم بهره‌مند می‌شود.</span>
+          </div>
+        </li>
+      </ul>
+      <div class="price-actions">
+        <mdui-button href="{% url 'website:contact' %}">
+          <mdui-icon slot="icon" name="request_quote"></mdui-icon>
+          استعلام قیمت عمده
+        </mdui-button>
+        <mdui-button variant="text" href="{% url 'website:register' %}">
+          ساخت حساب کاربری
+          <mdui-icon slot="end-icon" name="arrow_back"></mdui-icon>
+        </mdui-button>
+      </div>
+    </div>
+
+    <div class="price-badge" aria-hidden="true">
+      <span class="price-badge-label">تا</span>
+      <strong>۳۰٪</strong>
+      <span class="price-badge-label">کمتر از بازار</span>
+    </div>
+  </mdui-card>
+</section>
+
+<section class="section cta-section">
+  <mdui-card class="cta-card" variant="filled">
+    <div>
+      <h2>سؤالی درباره محصولات یا خرید عمده دارید؟</h2>
+      <p>کارشناسان ما آماده پاسخ‌گویی و ارائه مشاوره رایگان هستند.</p>
+    </div>
+    <div class="cta-actions">
+      <mdui-button href="{% url 'website:contact' %}" variant="elevated">
+        <mdui-icon slot="icon" name="chat"></mdui-icon>
+        گفتگو با ما
+      </mdui-button>
+    </div>
+  </mdui-card>
+</section>
+{% endblock %}

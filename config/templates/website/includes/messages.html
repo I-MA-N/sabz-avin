@@ -1,0 +1,10 @@
+{% if messages %}
+  <div class="site-messages" role="status">
+    {% for message in messages %}
+      <mdui-card class="message-card message-{{ message.tags }}" variant="filled">
+        <mdui-icon name="{% if message.tags == 'success' %}check_circle{% elif message.tags == 'error' %}error{% else %}info{% endif %}"></mdui-icon>
+        <span>{{ message }}</span>
+      </mdui-card>
+    {% endfor %}
+  </div>
+{% endif %}

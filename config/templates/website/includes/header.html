@@ -1,0 +1,102 @@
+<mdui-navigation-drawer
+  id="site-drawer"
+  placement="right"
+  modal
+  close-on-esc
+  close-on-overlay-click
+>
+  <div class="drawer-head">
+    <span class="drawer-logo">
+      <mdui-icon name="local_florist"></mdui-icon>
+    </span>
+    <div class="drawer-brand-text">
+      <strong>سبزآوین</strong>
+      <span>گل و گیاهان دارویی</span>
+    </div>
+  </div>
+
+  <mdui-divider></mdui-divider>
+
+  <mdui-list>
+    <mdui-list-item href="{% url 'website:about' %}" {% if page == 'about' %}active{% endif %}>
+      درباره ما
+      <mdui-icon slot="icon" name="info"></mdui-icon>
+    </mdui-list-item>
+    <mdui-list-item href="{% url 'website:contact' %}" {% if page == 'contact' %}active{% endif %}>
+      تماس با ما
+      <mdui-icon slot="icon" name="call"></mdui-icon>
+    </mdui-list-item>
+    {% if user.is_authenticated %}
+      <mdui-list-item href="{% url 'website:dashboard' %}" {% if page == 'dashboard' %}active{% endif %}>
+        پنل کاربری
+        <mdui-icon slot="icon" name="account_circle"></mdui-icon>
+      </mdui-list-item>
+    {% else %}
+      <mdui-list-item href="{% url 'website:login' %}" {% if page == 'login' %}active{% endif %}>
+        ورود به سایت
+        <mdui-icon slot="icon" name="login"></mdui-icon>
+      </mdui-list-item>
+      <mdui-list-item href="{% url 'website:register' %}" {% if page == 'register' %}active{% endif %}>
+        ثبت‌نام
+        <mdui-icon slot="icon" name="person_add"></mdui-icon>
+      </mdui-list-item>
+    {% endif %}
+  </mdui-list>
+
+  <mdui-divider></mdui-divider>
+
+  <div class="drawer-foot">
+    {% if user.is_authenticated %}
+      <p class="drawer-greeting">خوش آمدید، {{ user.first_name|default:user.username }}</p>
+      <form method="post" action="{% url 'website:logout' %}">
+        {% csrf_token %}
+        <mdui-button variant="outlined" type="submit" full-width>
+          <mdui-icon slot="icon" name="logout"></mdui-icon>
+          خروج از حساب
+        </mdui-button>
+      </form>
+    {% else %}
+      <p class="drawer-greeting">به سبزآوین خوش آمدید</p>
+      <mdui-button href="{% url 'website:register' %}" full-width>
+        <mdui-icon slot="icon" name="person_add"></mdui-icon>
+        ساخت حساب کاربری
+      </mdui-button>
+    {% endif %}
+  </div>
+</mdui-navigation-drawer>
+
+<mdui-top-app-bar class="site-bar">
+  <mdui-button-icon data-open-drawer class="menu-toggle" icon="menu" aria-label="باز کردن منو"></mdui-button-icon>
+
+  <a class="brand" href="{% url 'website:home' %}">
+    <mdui-icon name="local_florist"></mdui-icon>
+    <span>سبزآوین</span>
+  </a>
+
+  <div class="bar-spacer"></div>
+
+  <nav class="desktop-nav" aria-label="منوی اصلی">
+    <mdui-button variant="text" href="{% url 'website:about' %}">درباره ما</mdui-button>
+    <mdui-button variant="text" href="{% url 'website:contact' %}">تماس با ما</mdui-button>
+  </nav>
+
+  {% if user.is_authenticated %}
+    <mdui-button variant="text" href="{% url 'website:dashboard' %}" class="user-button">
+      <mdui-icon slot="icon" name="account_circle"></mdui-icon>
+      <span class="user-name">{{ user.first_name|default:user.username }}</span>
+    </mdui-button>
+    <form method="post" action="{% url 'website:logout' %}" class="logout-form">
+      {% csrf_token %}
+      <mdui-button variant="text" type="submit">
+        <mdui-icon slot="icon" name="logout"></mdui-icon>
+        <span class="only-desktop">خروج</span>
+      </mdui-button>
+    </form>
+  {% else %}
+    <mdui-button variant="text" href="{% url 'website:login' %}" class="only-desktop">ورود</mdui-button>
+    <mdui-button variant="tonal" href="{% url 'website:register' %}">
+      <mdui-icon slot="icon" name="person_add"></mdui-icon>
+      ثبت‌نام
+    </mdui-button>
+  {% endif %}
+</mdui-top-app-bar>

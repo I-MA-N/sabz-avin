@@ -1,0 +1,57 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <div class="brand brand-footer">
+        <mdui-icon name="local_florist"></mdui-icon>
+        <span>سبزآوین</span>
+      </div>
+      <p>
+        فروشگاه تخصصی گل و گیاهان دارویی؛ با تأمین مستقیم از مزرعه و باغ،
+        بدون واسطه و با قیمتی منصفانه برای خریداران عمده و خرده.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>دسترسی سریع</h3>
+      <ul class="footer-links">
+        <li><a href="{% url 'website:about' %}">درباره ما</a></li>
+        <li><a href="{% url 'website:contact' %}">تماس با ما</a></li>
+        <li><a href="{% url 'website:register' %}">ثبت‌نام</a></li>
+        <li><a href="{% url 'website:login' %}">ورود</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>راه‌های ارتباطی</h3>
+      <ul class="footer-contact">
+        <li>
+          <mdui-icon name="location_on"></mdui-icon>
+          <span>اصفهان، خیابان فلان، کوچه بهمان، پلاک بیسار</span>
+        </li>
+        <li>
+          <mdui-icon name="call"></mdui-icon>
+          <a href="tel:+9831321321321">۰۳۱-۳۲۱۳۲۱۳۲۱</a>
+        </li>
+        <li>
+          <mdui-icon name="mail"></mdui-icon>
+          <a href="mailto:info@sabzavin.ir">info@sabzavin.ir</a>
+        </li>
+        <li>
+          <mdui-icon name="schedule"></mdui-icon>
+          <span>شنبه تا پنجشنبه، ۹ تا ۱۸</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <mdui-divider></mdui-divider>
+
+  <div class="footer-bottom">
+    <p>© ۱۴۰۵ سبزآوین — تمامی حقوق محفوظ است.</p>
+    <a class="footer-github" href="https://github.com/I-MA-N" target="_blank" rel="noopener">
+      <mdui-icon name="code"></mdui-icon>
+      github.com/I-MA-N
+    </a>
+    <p class="footer-note">ساخته‌شده با Django و mdui</p>
+  </div>
+</footer>

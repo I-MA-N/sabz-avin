@@ -1,0 +1,74 @@
+from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
+
+from .forms import ContactForm, LoginForm, RegisterForm
+
+
+def home(request):
+    """Home page."""
+    return render(request, 'website/home.html', {'page': 'home'})
+
+
+def about(request):
+    """About page."""
+    return render(request, 'website/about.html', {'page': 'about'})
+
+
+def contact(request):
+    """Contact page with the message form."""
+    form = ContactForm()
+    return render(request, 'website/contact.html', {'page': 'contact', 'form': form})
+
+
+def register(request):
+    """Sign-up page with the registration form."""
+    if request.user.is_authenticated:
+        return redirect('website:home')
+
+    form = RegisterForm()
+    return render(request, 'website/register.html', {'page': 'register', 'form': form})
+
+
+def login_view(request):
+    """Log users in."""
+    if request.user.is_authenticated:
+        return redirect('website:home')
+
+    next_url = request.POST.get('next') or request.GET.get('next') or ''
+
+    if request.method == 'POST':
+        form = LoginForm(request, data=request.POST)
+        if form.is_valid():
+            login(request, form.get_user())
+            messages.success(request, 'با موفقیت وارد حساب کاربری خود شدید.')
+            if next_url and url_has_allowed_host_and_scheme(
+                next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+            ):
+                return redirect(next_url)
+            return redirect('website:home')
+        messages.error(request, 'نام کاربری یا رمز عبور اشتباه است.')
+    else:
+        form = LoginForm(request)
+
+    return render(
+        request,
+        'website/login.html',
+        {'page': 'login', 'form': form, 'next': next_url},
+    )
+
+
+def logout_view(request):
+    """Log users out."""
+    if request.method == 'POST':
+        logout(request)
+        messages.success(request, 'از حساب کاربری خود خارج شدید.')
+    return redirect('website:home')
+
+
+@login_required
+def dashboard(request):
+    """Simple dashboard page showing the login state."""
+    return render(request, 'website/dashboard.html', {'page': 'dashboard'})

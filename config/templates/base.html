@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="mdui-custom-color-scheme-brand">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سبزآوین؛ فروشگاه گل و گیاهان دارویی با تأمین مستقیم از مزرعه، فروش عمده و خرده و قیمت‌های پایین‌تر از بازار.">
+  <title>{% block title %}سبزآوین{% endblock %} | گل و گیاهان دارویی</title>
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
+
+  <link rel="stylesheet" href="{% static 'mdui.css' %}">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'icon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  {% include 'website/includes/header.html' %}
+
+  <main class="site-main">
+    {% include 'website/includes/messages.html' %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'website/includes/footer.html' %}
+
+  <script src="{% static 'mdui.global.js' %}"></script>
+  <script>
+    const siteDrawer = document.getElementById('site-drawer');
+    document.querySelectorAll('[data-open-drawer]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (siteDrawer) {
+          siteDrawer.open = true;
+        }
+      });
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
