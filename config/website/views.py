@@ -36,11 +36,24 @@ def contact(request):
 
 
 def register(request):
-    """Sign-up page with the registration form."""
+    """Register new users and log them in automatically after signup."""
     if request.user.is_authenticated:
         return redirect('website:home')
 
-    form = RegisterForm()
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(
+                request,
+                f'{user.first_name or user.username} عزیز، حساب شما با موفقیت ساخته شد. خوش آمدید!',
+            )
+            return redirect('website:home')
+        messages.error(request, 'لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید.')
+    else:
+        form = RegisterForm()
+
     return render(request, 'website/register.html', {'page': 'register', 'form': form})
 
 
