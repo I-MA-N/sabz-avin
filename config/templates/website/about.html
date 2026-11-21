@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}درباره ما{% endblock %}
+
+{% block content %}
+<section class="about-intro">
+  <div class="about-copy">
+    <span class="section-eyebrow">درباره سبزآوین</span>
+    <h1>گیاهی که به دست شما می‌رسد، مسیر کوتاهی آمده است.</h1>
+    <p class="about-lead">
+      از سال ۱۳۹۶ گل و گیاهان دارویی را مستقیم از باغ‌داران و کشاورزان ایران
+      تهیه می‌کنیم؛ بدون واسطه، با کیفیت مشخص و قیمتی منصفانه.
+    </p>
+
+    <div class="about-facts">
+      <span><strong>۱۳۹۶</strong> آغاز فعالیت</span>
+      <span><strong>۹</strong> استان تأمین‌کننده</span>
+      <span><strong>۱۵۰+</strong> گونه گیاه</span>
+    </div>
+
+    <div class="about-actions">
+      <mdui-button href="{% url 'website:contact' %}">
+        <mdui-icon slot="icon" name="chat"></mdui-icon>
+        گفتگو با ما
+      </mdui-button>
+    </div>
+  </div>
+
+  <div class="about-seal" aria-hidden="true">
+    <span class="about-seal-ring"></span>
+    <mdui-icon name="local_florist"></mdui-icon>
+    <strong>سبزآوین</strong>
+    <span>طبیعت، بی‌واسطه</span>
+  </div>
+</section>
+
+<section class="about-principles" aria-label="اصول کار ما">
+  <h2>سه اصل ساده</h2>
+  <ol class="principle-list">
+    <li>
+      <span class="principle-num">۰۱</span>
+      <div>
+        <h3>تأمین مستقیم</h3>
+        <p>خرید از کشاورز، بدون دلال و انبار میانی.</p>
+      </div>
+    </li>
+    <li>
+      <span class="principle-num">۰۲</span>
+      <div>
+        <h3>کیفیت مشخص</h3>
+        <p>هر محصول پیش از بسته‌بندی بررسی و کنترل می‌شود.</p>
+      </div>
+    </li>
+    <li>
+      <span class="principle-num">۰۳</span>
+      <div>
+        <h3>قیمت منصفانه</h3>
+        <p>هم مشتری عمده و هم خریدار خرده از مسیر کوتاه سود می‌برند.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<blockquote class="about-quote">
+  <mdui-icon name="format_quote"></mdui-icon>
+  <p>گیاه خوب از خاک خوب و دست صبور کشاورز شروع می‌شود.</p>
+</blockquote>
+
+<section class="about-cta">
+  <p>برای خرید عمده یا مشاوره نگهداری گیاه، کنار شما هستیم.</p>
+  <mdui-button variant="outlined" href="{% url 'website:contact' %}">
+    <mdui-icon slot="icon" name="call"></mdui-icon>
+    تماس با ما
+  </mdui-button>
+</section>
+{% endblock %}
