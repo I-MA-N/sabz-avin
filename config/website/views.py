@@ -10,8 +10,13 @@ from .models import Product
 
 
 def home(request):
-    """Home page."""
-    return render(request, 'website/home.html', {'page': 'home'})
+    """Home page with the latest active products."""
+    products = Product.objects.filter(is_active=True)[:6]
+    return render(
+        request,
+        'website/home.html',
+        {'page': 'home', 'products': products},
+    )
 
 
 def product_list(request):

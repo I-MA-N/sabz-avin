@@ -216,6 +216,38 @@
   </mdui-card>
 </section>
 
+<section class="section">
+  <div class="section-head section-head-row">
+    <div>
+      <span class="section-eyebrow">محصولات سبزآوین</span>
+      <h2>تازه‌ترین محصولات فروشگاه</h2>
+      <p>گل و گیاهان دارویی، دمنوش‌ها و ملزومات؛ مستقیم از باغ و مزرعه.</p>
+    </div>
+    <mdui-button variant="text" href="{% url 'website:product_list' %}">
+      همه محصولات
+      <mdui-icon slot="end-icon" name="arrow_back"></mdui-icon>
+    </mdui-button>
+  </div>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        {% include 'website/includes/product_card.html' %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <mdui-card class="empty-state" variant="outlined">
+      <mdui-icon name="local_florist"></mdui-icon>
+      <h2>محصولات به‌زودی اضافه می‌شوند</h2>
+      <p>برای اطلاع از موجودی و سفارش، با ما در تماس باشید.</p>
+      <mdui-button variant="tonal" href="{% url 'website:contact' %}">
+        <mdui-icon slot="icon" name="call"></mdui-icon>
+        تماس با ما
+      </mdui-button>
+    </mdui-card>
+  {% endif %}
+</section>
+
 <section class="section cta-section">
   <mdui-card class="cta-card" variant="filled">
     <div>
