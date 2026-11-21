@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تماس با ما{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <span class="eyebrow">
+    <mdui-icon name="call"></mdui-icon>
+    همیشه در دسترس شما
+  </span>
+  <h1>تماس با ما</h1>
+  <p>
+    برای سفارش، استعلام قیمت عمده، مشاوره نگهداری گیاه یا هر پرسش دیگری
+    با ما در ارتباط باشید. همکاران ما در ساعات کاری پاسخگوی شما هستند.
+  </p>
+</header>
+
+<div class="contact-grid">
+  <div class="contact-side">
+    <mdui-card class="contact-info-card" variant="elevated">
+      <h2>اطلاعات تماس</h2>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-icon"><mdui-icon name="location_on"></mdui-icon></span>
+          <div>
+            <strong>نشانی فروشگاه</strong>
+            <span>اصفهان، خیابان فلان، کوچه بهمان، پلاک بیسار</span>
+            <small>کد پستی: ۱۹۶۸۷۴۳۲۱۱</small>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon"><mdui-icon name="call"></mdui-icon></span>
+          <div>
+            <strong>تلفن ثابت</strong>
+            <a href="tel:+9831321321321">۰۳۱-۳۲۱۳۲۱۳۲۱</a>
+            <small>داخلی ۱۰۴ برای واحد فروش عمده</small>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon"><mdui-icon name="smartphone"></mdui-icon></span>
+          <div>
+            <strong>موبایل و واتساپ</strong>
+            <a href="tel:+989123456789">۰۹۱۲۳۴۵۶۷۸۹</a>
+            <small>پاسخ‌گویی در ساعات کاری</small>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon"><mdui-icon name="mail"></mdui-icon></span>
+          <div>
+            <strong>ایمیل</strong>
+            <a href="mailto:info@sabzavin.ir">info@sabzavin.ir</a>
+            <small>مناسب برای درخواست‌های همکاری و عمده</small>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon"><mdui-icon name="schedule"></mdui-icon></span>
+          <div>
+            <strong>ساعات کاری</strong>
+            <span>شنبه تا پنجشنبه: ۹ تا ۱۸</span>
+            <small>جمعه‌ها: ۱۰ تا ۱۴ (فقط فروشگاه حضوری)</small>
+          </div>
+        </li>
+      </ul>
+
+      <mdui-divider></mdui-divider>
+
+      <div class="contact-social">
+        <span>ما را در شبکه‌های اجتماعی دنبال کنید:</span>
+        <div class="social-buttons">
+          <mdui-button variant="outlined" href="#" target="_blank" rel="noopener">
+            <mdui-icon slot="icon" name="photo_camera"></mdui-icon>
+            اینستاگرام
+          </mdui-button>
+          <mdui-button variant="outlined" href="#" target="_blank" rel="noopener">
+            <mdui-icon slot="icon" name="send"></mdui-icon>
+            تلگرام
+          </mdui-button>
+        </div>
+      </div>
+    </mdui-card>
+
+    <mdui-card class="map-card" variant="filled">
+      <mdui-icon name="location_on"></mdui-icon>
+      <div>
+        <strong>فروشگاه حضوری سبزآوین</strong>
+        <p>برای دیدن گیاهان از نزدیک، به فروشگاه ما سر بزنید.</p>
+      </div>
+      <mdui-button
+        variant="tonal"
+        href="https://www.google.com/maps/search/?api=1&query=Tehran+Valiasr+Park+Saei"
+        target="_blank"
+        rel="noopener"
+      >
+        <mdui-icon slot="icon" name="map"></mdui-icon>
+        مسیریابی
+      </mdui-button>
+    </mdui-card>
+  </div>
+
+  <mdui-card class="contact-form-card" variant="elevated">
+    <div class="form-head">
+      <span class="form-head-icon"><mdui-icon name="edit_note"></mdui-icon></span>
+      <div>
+        <h2>فرم تماس با ما</h2>
+        <p>فرم زیر را تکمیل کنید؛ در اولین فرصت پاسخ می‌دهیم.</p>
+      </div>
+    </div>
+
+    <form method="post" action="{% url 'website:contact' %}" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-alert">
+          <mdui-icon name="error"></mdui-icon>
+          <span>{{ form.non_field_errors|striptags }}</span>
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="form-field">
+          {{ field }}
+          {% if field.help_text %}
+            <div class="field-help">{{ field.help_text }}</div>
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="field-error">
+              <mdui-icon name="error"></mdui-icon>
+              {{ error }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <mdui-button type="submit" full-width class="submit-button">
+        <mdui-icon slot="icon" name="send"></mdui-icon>
+        ارسال پیام
+      </mdui-button>
+
+      <p class="form-note">
+        <mdui-icon name="lock"></mdui-icon>
+        اطلاعات شما فقط برای پاسخ‌گویی استفاده می‌شود و در اختیار شخص دیگری قرار نمی‌گیرد.
+      </p>
+    </form>
+  </mdui-card>
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <span class="section-eyebrow">پرسش‌های پرتکرار</span>
+    <h2>قبل از تماس، شاید پاسخ شما اینجا باشد</h2>
+  </div>
+
+  <div class="faq-grid">
+    <mdui-card class="faq-card" variant="outlined">
+      <h3>حداقل سفارش عمده چقدر است؟</h3>
+      <p>
+        برای گیاهان دارویی و دمنوش، حداقل سفارش عمده ۵ کیلوگرم و برای
+        گل و گیاه زینتی، ۲۰ عدد در هر سبد است. برای سفارش‌های بزرگ‌تر
+        تخفیف پله‌ای اعمال می‌شود.
+      </p>
+    </mdui-card>
+    <mdui-card class="faq-card" variant="outlined">
+      <h3>ارسال به شهرستان چطور انجام می‌شود؟</h3>
+      <p>
+        ارسال با پست پیشتاز و باربری‌های همکار انجام می‌شود. بسته‌بندی
+        گیاهان زنده به‌صورت ویژه و مقاوم است تا در مسیر آسیب نبینند.
+      </p>
+    </mdui-card>
+    <mdui-card class="faq-card" variant="outlined">
+      <h3>امکان بازگشت کالا وجود دارد؟</h3>
+      <p>
+        اگر محصول با توضیحات سایت مطابقت نداشت، تا ۴۸ ساعت پس از دریافت
+        با هماهنگی پشتیبانی قابل بازگشت یا جایگزینی است.
+      </p>
+    </mdui-card>
+  </div>
+</section>
+{% endblock %}
