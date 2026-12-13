@@ -129,6 +129,17 @@ mdui-list-item {
   line-height: 1;
 }
 
+.drawer-logo mdui-icon {
+  flex: 0 0 auto;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.drawer-brand-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .drawer-brand-text strong {
   display: block;
   font-size: 1.05rem;
@@ -1720,6 +1731,20 @@ mdui-list-item {
 
   .site-main {
     padding-top: 1.5rem;
+  }
+
+  .drawer-head {
+    gap: 0.7rem;
+    padding: 1rem 1rem 0.85rem;
+  }
+
+  .drawer-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .drawer-logo mdui-icon {
+    font-size: 24px;
   }
 
   .stats-strip {
