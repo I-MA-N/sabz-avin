@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load site_tags %}
+
+{% block title %}پرداخت موفق{% endblock %}
+
+{% block content %}
+<div class="payment-page">
+  <mdui-card class="payment-card" variant="elevated">
+    <span class="payment-icon">
+      <mdui-icon name="check_circle"></mdui-icon>
+    </span>
+
+    <h1>پرداخت با موفقیت انجام شد</h1>
+    <p class="payment-lead">
+      سفارش <strong>شماره {{ order.pk|persian_digits }}</strong> ثبت شد. همکاران ما
+      برای هماهنگی ارسال با شما تماس می‌گیرند.
+    </p>
+
+    <ul class="summary-list payment-details">
+      <li>
+        <span>مبلغ پرداخت‌شده</span>
+        <strong>{{ order.total|persian_digits }} تومان</strong>
+      </li>
+      <li>
+        <span>زمان ارسال</span>
+        <strong>{{ order.get_delivery_time_display }}</strong>
+      </li>
+      <li>
+        <span>تاریخ ثبت</span>
+        <strong>{{ order.created_at|date:'Y/m/d H:i'|persian_digits }}</strong>
+      </li>
+    </ul>
+
+    <div class="payment-actions">
+      <mdui-button href="{% url 'website:dashboard' %}" full-width>
+        <mdui-icon slot="icon" name="dashboard"></mdui-icon>
+        بازگشت به پنل کاربری
+      </mdui-button>
+      <mdui-button variant="text" href="{% url 'website:product_list' %}" full-width>
+        <mdui-icon slot="icon" name="local_florist"></mdui-icon>
+        ادامه خرید
+      </mdui-button>
+    </div>
+
+    <p class="payment-note">
+      <mdui-icon name="info"></mdui-icon>
+      این پرداخت آزمایشی است و درگاه بانکی واقعی به پروژه متصل نیست.
+    </p>
+  </mdui-card>
+</div>
+{% endblock %}

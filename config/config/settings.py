@@ -62,6 +62,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'website.context_processors.cart_summary',
             ],
         },
     },
@@ -126,6 +127,12 @@ STATICFILES_DIRS = [
 LOGIN_URL = 'website:login'
 LOGIN_REDIRECT_URL = 'website:home'
 LOGOUT_REDIRECT_URL = 'website:home'
+
+# Fixed discount codes used by the checkout page (code: percentage).
+DISCOUNT_CODES = {
+    'SABZ10': 10,
+    'NOWRUZ20': 20,
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

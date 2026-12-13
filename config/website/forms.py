@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
-from .models import ContactMessage, ProductComment
+from .models import ContactMessage, Order, ProductComment
 from .widgets import (
     MduiEmailInput,
     MduiPasswordInput,
@@ -185,3 +185,41 @@ class CommentForm(forms.ModelForm):
         if len(body) < 3:
             raise forms.ValidationError('متن نظر باید حداقل ۳ کاراکتر باشد.')
         return body
+
+
+class CheckoutForm(forms.Form):
+    """Delivery time and optional notes for the checkout page."""
+
+    delivery_time = forms.ChoiceField(
+        label='زمان ارسال',
+        choices=Order.DeliveryTime.choices,
+        initial=Order.DeliveryTime.MORNING,
+    )
+    notes = forms.CharField(
+        label='توضیحات (اختیاری)',
+        required=False,
+        max_length=500,
+        widget=MduiTextarea(attrs={
+            'label': 'توضیحات (اختیاری)',
+            'icon': 'notes',
+            'placeholder': 'مثلاً برای بسته‌بندی هدیه یا زمان هماهنگی...',
+            'rows': '3',
+            'autosize': 'true',
+            'max-rows': '6',
+            'maxlength': '500',
+        }),
+    )
+
+
+class DiscountForm(forms.Form):
+    """Simple form for entering a fixed discount code."""
+
+    code = forms.CharField(
+        label='کد تخفیف',
+        max_length=30,
+        widget=MduiTextInput(attrs={
+            'label': 'کد تخفیف',
+            'icon': 'sell',
+            'placeholder': 'مثلاً SABZ10',
+        }),
+    )

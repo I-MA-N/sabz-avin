@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load site_tags %}
+
+{% block title %}بررسی نهایی سفارش{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <span class="eyebrow">
+    <mdui-icon name="receipt_long"></mdui-icon>
+    تسویه حساب
+  </span>
+  <h1>بررسی نهایی سفارش</h1>
+  <p>زمان ارسال را انتخاب کنید و در صورت نیاز توضیحی برای ما بنویسید.</p>
+</header>
+
+<div class="checkout-layout">
+  <mdui-card class="checkout-card" variant="outlined">
+    <h2>اطلاعات ارسال</h2>
+
+    <form method="post" action="{% url 'website:checkout' %}" id="checkout-form" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-alert">
+          <mdui-icon name="error"></mdui-icon>
+          <span>{{ form.non_field_errors|striptags }}</span>
+        </div>
+      {% endif %}
+
+      <div class="form-field">
+        <span class="field-label">زمان ارسال</span>
+        <mdui-radio-group
+          name="delivery_time"
+          value="{{ form.delivery_time.value|default:'morning' }}"
+          class="delivery-group"
+        >
+          {% for value, label in form.fields.delivery_time.choices %}
+            <mdui-radio value="{{ value }}">{{ label }}</mdui-radio>
+          {% endfor %}
+        </mdui-radio-group>
+        {% for error in form.delivery_time.errors %}
+          <div class="field-error">
+            <mdui-icon name="error"></mdui-icon>
+            {{ error }}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="form-field">
+        {{ form.notes }}
+        {% for error in form.notes.errors %}
+          <div class="field-error">
+            <mdui-icon name="error"></mdui-icon>
+            {{ error }}
+          </div>
+        {% endfor %}
+        <div class="field-help">این توضیحات اختیاری است و همراه سفارش ثبت می‌شود.</div>
+      </div>
+
+      <mdui-button type="submit" class="submit-button">
+        <mdui-icon slot="icon" name="payment"></mdui-icon>
+        ثبت سفارش و پرداخت
+      </mdui-button>
+    </form>
+  </mdui-card>
+
+  <aside class="checkout-summary">
+    <mdui-card class="summary-card" variant="elevated">
+      <h2>خلاصه سفارش</h2>
+
+      <ul class="checkout-item-list">
+        {% for item in items %}
+          <li>
+            <span>{{ item.product.name }} × {{ item.quantity|persian_digits }}</span>
+            <strong>{{ item.line_total|persian_digits }}</strong>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <mdui-divider></mdui-divider>
+
+      <ul class="summary-list">
+        <li>
+          <span>جمع کل</span>
+          <strong>{{ subtotal|persian_digits }} تومان</strong>
+        </li>
+        {% if discount_code %}
+          <li class="summary-discount">
+            <span>تخفیف {{ discount_code }} ({{ discount_percent|persian_digits }}٪)</span>
+            <strong>-{{ discount_amount|persian_digits }} تومان</strong>
+          </li>
+        {% endif %}
+        <li class="summary-total">
+          <span>مبلغ قابل پرداخت</span>
+          <strong>{{ total|persian_digits }} تومان</strong>
+        </li>
+      </ul>
+
+      {% if discount_code %}
+        <form method="post" action="{% url 'website:remove_discount' %}">
+          {% csrf_token %}
+          <mdui-button type="submit" variant="text">
+            <mdui-icon slot="icon" name="close"></mdui-icon>
+            حذف کد تخفیف
+          </mdui-button>
+        </form>
+      {% else %}
+        <form method="post" action="{% url 'website:apply_discount' %}" class="discount-form">
+          {% csrf_token %}
+          {{ discount_form.code }}
+          <mdui-button type="submit" variant="tonal">
+            <mdui-icon slot="icon" name="sell"></mdui-icon>
+            اعمال کد
+          </mdui-button>
+        </form>
+        <p class="discount-hint">
+          کدهای نمونه برای آزمون: <strong>SABZ10</strong> (۱۰٪) و
+          <strong>NOWRUZ20</strong> (۲۰٪)
+        </p>
+      {% endif %}
+    </mdui-card>
+  </aside>
+</div>
+{% endblock %}

@@ -54,7 +54,15 @@
     </div>
 
     <div class="product-detail-actions">
-      <mdui-button href="{% url 'website:contact' %}">
+      <form method="post" action="{% url 'website:cart_add' product.pk %}" class="add-to-cart-form">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <mdui-button type="submit">
+          <mdui-icon slot="icon" name="add_shopping_cart"></mdui-icon>
+          افزودن به سبد خرید
+        </mdui-button>
+      </form>
+      <mdui-button variant="outlined" href="{% url 'website:contact' %}">
         <mdui-icon slot="icon" name="call"></mdui-icon>
         سفارش و مشاوره
       </mdui-button>
@@ -84,7 +92,7 @@
               <mdui-icon name="account_circle"></mdui-icon>
               {{ comment.user.get_full_name|default:comment.user.username }}
             </span>
-            <span class="comment-date">{{ comment.created_at|date:'Y/m/d' }}</span>
+            <span class="comment-date">{{ comment.created_at|date:'Y/m/d'|persian_digits }}</span>
           </div>
           <div class="comment-body">{{ comment.body|linebreaks }}</div>
         </mdui-card>

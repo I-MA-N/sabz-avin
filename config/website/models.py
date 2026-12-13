@@ -108,3 +108,128 @@ class ProductComment(models.Model):
 
     def __str__(self):
         return f'{self.user} - {self.product}'
+
+
+class Cart(models.Model):
+    """The shopping cart of a logged-in user."""
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='cart',
+        verbose_name='کاربر',
+    )
+    created_at = models.DateTimeField('تاریخ ایجاد', auto_now_add=True)
+    updated_at = models.DateTimeField('تاریخ به‌روزرسانی', auto_now=True)
+
+    class Meta:
+        verbose_name = 'سبد خرید'
+        verbose_name_plural = 'سبدهای خرید'
+
+    def __str__(self):
+        return f'سبد خرید {self.user}'
+
+
+class CartItem(models.Model):
+    """A product and its quantity inside a cart."""
+
+    cart = models.ForeignKey(
+        Cart,
+        on_delete=models.CASCADE,
+        related_name='items',
+        verbose_name='سبد خرید',
+    )
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, verbose_name='محصول')
+    quantity = models.PositiveIntegerField('تعداد', default=1)
+    added_at = models.DateTimeField('تاریخ افزودن', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'آیتم سبد خرید'
+        verbose_name_plural = 'آیتم‌های سبد خرید'
+        unique_together = ('cart', 'product')
+
+    def __str__(self):
+        return f'{self.product} × {self.quantity}'
+
+    @property
+    def line_total(self):
+        return self.product.price * self.quantity
+
+
+class Order(models.Model):
+    """A placed order; payment is simulated in this project."""
+
+    class DeliveryTime(models.TextChoices):
+        MORNING = 'morning', 'امروز صبح (۹ تا ۱۲)'
+        EVENING = 'evening', 'امروز عصر (۱۶ تا ۲۰)'
+        TOMORROW_MORNING = 'tomorrow_morning', 'فردا صبح (۹ تا ۱۲)'
+        TOMORROW_EVENING = 'tomorrow_evening', 'فردا عصر (۱۶ تا ۲۰)'
+
+    class Status(models.TextChoices):
+        PAID = 'paid', 'پرداخت شده'
+        CANCELED = 'canceled', 'لغو شده'
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='orders',
+        verbose_name='کاربر',
+    )
+    subtotal = models.PositiveIntegerField('جمع کل', default=0)
+    discount_code = models.CharField('کد تخفیف', max_length=30, blank=True)
+    discount_amount = models.PositiveIntegerField('مبلغ تخفیف', default=0)
+    total = models.PositiveIntegerField('مبلغ قابل پرداخت', default=0)
+    delivery_time = models.CharField(
+        'زمان ارسال',
+        max_length=20,
+        choices=DeliveryTime.choices,
+        default=DeliveryTime.MORNING,
+    )
+    notes = models.TextField('توضیحات', blank=True)
+    status = models.CharField(
+        'وضعیت',
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PAID,
+    )
+    created_at = models.DateTimeField('تاریخ ثبت', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'سفارش'
+        verbose_name_plural = 'سفارش‌ها'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'سفارش #{self.pk}'
+
+
+class OrderItem(models.Model):
+    """A snapshot of a product at the time an order was placed."""
+
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name='items',
+        verbose_name='سفارش',
+    )
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name='محصول',
+    )
+    product_name = models.CharField('نام محصول', max_length=160)
+    unit_price = models.PositiveIntegerField('قیمت واحد')
+    quantity = models.PositiveIntegerField('تعداد', default=1)
+
+    class Meta:
+        verbose_name = 'آیتم سفارش'
+        verbose_name_plural = 'آیتم‌های سفارش'
+
+    def __str__(self):
+        return f'{self.product_name} × {self.quantity}'
+
+    @property
+    def line_total(self):
+        return self.unit_price * self.quantity

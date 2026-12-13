@@ -1,3 +1,4 @@
+{% load site_tags %}
 <mdui-navigation-drawer
   id="site-drawer"
   placement="right"
@@ -29,6 +30,10 @@
     <mdui-list-item href="{% url 'website:contact' %}" {% if page == 'contact' %}active{% endif %}>
       تماس با ما
       <mdui-icon slot="icon" name="call"></mdui-icon>
+    </mdui-list-item>
+    <mdui-list-item href="{% url 'website:cart' %}" {% if page == 'cart' %}active{% endif %}>
+      سبد خرید{% if cart_count %} ({{ cart_count|persian_digits }}){% endif %}
+      <mdui-icon slot="icon" name="shopping_cart"></mdui-icon>
     </mdui-list-item>
     {% if user.is_authenticated %}
       <mdui-list-item href="{% url 'website:dashboard' %}" {% if page == 'dashboard' %}active{% endif %}>
@@ -84,6 +89,13 @@
     <mdui-button variant="text" href="{% url 'website:about' %}">درباره ما</mdui-button>
     <mdui-button variant="text" href="{% url 'website:contact' %}">تماس با ما</mdui-button>
   </nav>
+
+  <a class="cart-link" href="{% url 'website:cart' %}" aria-label="سبد خرید">
+    <mdui-icon name="shopping_cart"></mdui-icon>
+    {% if cart_count %}
+      <span class="cart-badge">{{ cart_count|persian_digits }}</span>
+    {% endif %}
+  </a>
 
   {% if user.is_authenticated %}
     <mdui-button variant="text" href="{% url 'website:dashboard' %}" class="user-button">

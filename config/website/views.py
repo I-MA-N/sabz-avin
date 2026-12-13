@@ -1,14 +1,25 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST, require_http_methods
 
-from .forms import CommentForm, ContactForm, LoginForm, RegisterForm
-from .models import Product, ProductComment, ProductLike
+from .cart import (
+    add_product_to_cart,
+    clear_cart,
+    clear_discount,
+    get_cart_items,
+    get_discount,
+    merge_guest_cart,
+    remove_product_from_cart,
+    update_cart_quantity,
+)
+from .forms import CheckoutForm, CommentForm, ContactForm, DiscountForm, LoginForm, RegisterForm
+from .models import Order, OrderItem, Product, ProductComment, ProductLike
 
 
 def get_liked_product_ids(user):
@@ -99,6 +110,148 @@ def unlike_product(request, pk):
     return JsonResponse({'liked': False})
 
 
+def cart_detail(request):
+    """Show the cart of a guest or a logged-in user."""
+    items = get_cart_items(request)
+    subtotal = sum(item['line_total'] for item in items)
+    return render(
+        request,
+        'website/cart.html',
+        {
+            'page': 'cart',
+            'items': items,
+            'subtotal': subtotal,
+        },
+    )
+
+
+@require_POST
+def cart_add(request, pk):
+    """Add a product to the cart."""
+    product = get_object_or_404(Product, pk=pk, is_active=True)
+    quantity = request.POST.get('quantity', 1)
+    add_product_to_cart(request, product, quantity)
+    messages.success(request, f'«{product.name}» به سبد خرید اضافه شد.')
+    return redirect('website:cart')
+
+
+@require_POST
+def cart_update(request, pk):
+    """Change the quantity of a cart item."""
+    product = get_object_or_404(Product, pk=pk)
+    quantity = request.POST.get('quantity', 1)
+    update_cart_quantity(request, product, quantity)
+    return redirect('website:cart')
+
+
+@require_POST
+def cart_remove(request, pk):
+    """Remove a product from the cart."""
+    product = get_object_or_404(Product, pk=pk)
+    remove_product_from_cart(request, product)
+    messages.success(request, f'«{product.name}» از سبد خرید حذف شد.')
+    return redirect('website:cart')
+
+
+@login_required
+@require_POST
+def apply_discount(request):
+    """Validate and store a fixed discount code for the checkout."""
+    form = DiscountForm(request.POST)
+    if form.is_valid():
+        code = form.cleaned_data['code'].strip().upper()
+        if code in settings.DISCOUNT_CODES:
+            request.session['discount_code'] = code
+            messages.success(request, f'کد تخفیف «{code}» اعمال شد.')
+        else:
+            clear_discount(request)
+            messages.error(request, 'کد تخفیف واردشده معتبر نیست.')
+    else:
+        messages.error(request, 'لطفاً یک کد تخفیف معتبر وارد کنید.')
+    return redirect('website:checkout')
+
+
+@login_required
+@require_POST
+def remove_discount(request):
+    """Remove the discount code from the checkout."""
+    clear_discount(request)
+    messages.success(request, 'کد تخفیف حذف شد.')
+    return redirect('website:checkout')
+
+
+@login_required
+def checkout(request):
+    """Review the cart, apply a discount, and place the order."""
+    items = get_cart_items(request)
+    if not items:
+        messages.info(request, 'سبد خرید شما خالی است.')
+        return redirect('website:cart')
+
+    subtotal = sum(item['line_total'] for item in items)
+    discount_code, discount_percent = get_discount(request)
+    discount_amount = subtotal * discount_percent // 100
+    total = subtotal - discount_amount
+
+    if request.method == 'POST':
+        form = CheckoutForm(request.POST)
+        if form.is_valid():
+            with transaction.atomic():
+                order = Order.objects.create(
+                    user=request.user,
+                    subtotal=subtotal,
+                    discount_code=discount_code,
+                    discount_amount=discount_amount,
+                    total=total,
+                    delivery_time=form.cleaned_data['delivery_time'],
+                    notes=form.cleaned_data['notes'],
+                )
+                OrderItem.objects.bulk_create([
+                    OrderItem(
+                        order=order,
+                        product=item['product'],
+                        product_name=item['product'].name,
+                        unit_price=item['product'].price,
+                        quantity=item['quantity'],
+                    )
+                    for item in items
+                ])
+                clear_cart(request)
+                clear_discount(request)
+            messages.success(request, 'سفارش شما ثبت شد و پرداخت با موفقیت انجام شد.')
+            return redirect('website:payment_success', pk=order.pk)
+        messages.error(request, 'لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید.')
+    else:
+        form = CheckoutForm()
+
+    return render(
+        request,
+        'website/checkout.html',
+        {
+            'page': 'cart',
+            'items': items,
+            'subtotal': subtotal,
+            'discount_code': discount_code,
+            'discount_percent': discount_percent,
+            'discount_amount': discount_amount,
+            'total': total,
+            'form': form,
+            'discount_form': DiscountForm(),
+        },
+    )
+
+
+@login_required
+def payment_success(request, pk):
+    """Mock payment result page; no real gateway is connected."""
+    order = get_object_or_404(Order, pk=pk, user=request.user)
+    return render(
+        request,
+        'website/payment_success.html',
+        {'page': 'dashboard', 'order': order},
+    )
+
+
 def about(request):
     """About page."""
     return render(request, 'website/about.html', {'page': 'about'})
@@ -132,6 +285,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
+            merge_guest_cart(request)
             messages.success(
                 request,
                 f'{user.first_name or user.username} عزیز، حساب شما با موفقیت ساخته شد. خوش آمدید!',
@@ -155,6 +309,7 @@ def login_view(request):
         form = LoginForm(request, data=request.POST)
         if form.is_valid():
             login(request, form.get_user())
+            merge_guest_cart(request)
             messages.success(request, 'با موفقیت وارد حساب کاربری خود شدید.')
             if next_url and url_has_allowed_host_and_scheme(
                 next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
@@ -182,5 +337,10 @@ def logout_view(request):
 
 @login_required
 def dashboard(request):
-    """Simple dashboard page showing the login state."""
-    return render(request, 'website/dashboard.html', {'page': 'dashboard'})
+    """Dashboard page with account details and recent orders."""
+    orders = request.user.orders.prefetch_related('items')[:10]
+    return render(
+        request,
+        'website/dashboard.html',
+        {'page': 'dashboard', 'orders': orders},
+    )

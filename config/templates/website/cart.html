@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load site_tags %}
+
+{% block title %}سبد خرید{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <span class="eyebrow">
+    <mdui-icon name="shopping_cart"></mdui-icon>
+    سبد خرید
+  </span>
+  <h1>سبد خرید شما</h1>
+  <p>اقلام انتخابی خود را بررسی کنید و سپس برای ثبت سفارش ادامه دهید.</p>
+</header>
+
+{% if items %}
+  <div class="cart-layout">
+    <div class="cart-items">
+      {% for item in items %}
+        <mdui-card class="cart-item" variant="outlined">
+          <a class="cart-item-visual" href="{% url 'website:product_detail' item.product.pk %}" aria-hidden="true">
+            <mdui-icon name="{{ item.product.icon }}"></mdui-icon>
+          </a>
+
+          <div class="cart-item-info">
+            <a class="cart-item-name" href="{% url 'website:product_detail' item.product.pk %}">
+              {{ item.product.name }}
+            </a>
+            <span class="cart-item-unit">
+              {{ item.product.price|persian_digits }} تومان / {{ item.product.unit }}
+            </span>
+
+            <div class="qty-control" aria-label="تعداد {{ item.product.name }}">
+              <form method="post" action="{% url 'website:cart_update' item.product.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="{{ item.quantity|add:1 }}">
+                <mdui-button-icon type="submit" icon="add" aria-label="افزایش تعداد"></mdui-button-icon>
+              </form>
+              <span class="qty-value">{{ item.quantity|persian_digits }}</span>
+              <form method="post" action="{% url 'website:cart_update' item.product.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="{{ item.quantity|add:'-1' }}">
+                <mdui-button-icon type="submit" icon="remove" aria-label="کاهش تعداد"></mdui-button-icon>
+              </form>
+            </div>
+          </div>
+
+          <div class="cart-item-total">
+            <strong>{{ item.line_total|persian_digits }}</strong>
+            <span>تومان</span>
+            <form method="post" action="{% url 'website:cart_remove' item.product.pk %}">
+              {% csrf_token %}
+              <mdui-button-icon type="submit" icon="delete" aria-label="حذف از سبد خرید"></mdui-button-icon>
+            </form>
+          </div>
+        </mdui-card>
+      {% endfor %}
+    </div>
+
+    <aside class="cart-summary">
+      <mdui-card class="summary-card" variant="elevated">
+        <h2>خلاصه سفارش</h2>
+        <ul class="summary-list">
+          <li>
+            <span>تعداد اقلام</span>
+            <strong>{{ cart_count|persian_digits }}</strong>
+          </li>
+          <li>
+            <span>جمع سبد خرید</span>
+            <strong>{{ subtotal|persian_digits }} تومان</strong>
+          </li>
+        </ul>
+
+        {% if user.is_authenticated %}
+          <mdui-button href="{% url 'website:checkout' %}" full-width>
+            <mdui-icon slot="icon" name="payment"></mdui-icon>
+            ادامه و تسویه حساب
+          </mdui-button>
+        {% else %}
+          <p class="cart-login-note">
+            برای ادامه و ثبت سفارش وارد حساب کاربری شوید. اقلام سبد شما پس از
+            ورود به همان سبد منتقل می‌شوند.
+          </p>
+          <mdui-button href="{% url 'website:login' %}?next={{ request.path|urlencode }}" full-width>
+            <mdui-icon slot="icon" name="login"></mdui-icon>
+            ورود و ادامه
+          </mdui-button>
+        {% endif %}
+
+        <mdui-button variant="text" href="{% url 'website:product_list' %}" full-width>
+          <mdui-icon slot="icon" name="arrow_forward"></mdui-icon>
+          ادامه خرید
+        </mdui-button>
+      </mdui-card>
+    </aside>
+  </div>
+{% else %}
+  <mdui-card class="empty-state" variant="outlined">
+    <mdui-icon name="shopping_cart"></mdui-icon>
+    <h2>سبد خرید شما خالی است</h2>
+    <p>برای شروع، از میان محصولات سبزآوین انتخاب کنید.</p>
+    <mdui-button href="{% url 'website:product_list' %}">
+      <mdui-icon slot="icon" name="local_florist"></mdui-icon>
+      مشاهده محصولات
+    </mdui-button>
+  </mdui-card>
+{% endif %}
+{% endblock %}
