@@ -65,4 +65,67 @@
     </div>
   </div>
 </section>
+
+<section id="comments" class="comments-section">
+  <div class="comments-head">
+    <h2>
+      <mdui-icon name="forum"></mdui-icon>
+      نظرات کاربران
+    </h2>
+    <span class="comments-count">{{ comments|length }} نظر</span>
+  </div>
+
+  {% if comments %}
+    <div class="comment-list">
+      {% for comment in comments %}
+        <mdui-card class="comment-card" variant="outlined">
+          <div class="comment-meta">
+            <span class="comment-author">
+              <mdui-icon name="account_circle"></mdui-icon>
+              {{ comment.user.get_full_name|default:comment.user.username }}
+            </span>
+            <span class="comment-date">{{ comment.created_at|date:'Y/m/d' }}</span>
+          </div>
+          <div class="comment-body">{{ comment.body|linebreaks }}</div>
+        </mdui-card>
+      {% endfor %}
+    </div>
+  {% else %}
+    <mdui-card class="comment-empty" variant="filled">
+      <mdui-icon name="forum"></mdui-icon>
+      <p>هنوز نظری برای این محصول ثبت نشده است. اولین نفر باشید!</p>
+    </mdui-card>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+    <mdui-card class="comment-form-card" variant="elevated">
+      <h2>نظر خود را بنویسید</h2>
+      <form method="post" action="{% url 'website:add_comment' product.pk %}" novalidate>
+        {% csrf_token %}
+        <div class="form-field">
+          {{ comment_form.body }}
+          {% for error in comment_form.body.errors %}
+            <div class="field-error">
+              <mdui-icon name="error"></mdui-icon>
+              {{ error }}
+            </div>
+          {% endfor %}
+        </div>
+        <mdui-button type="submit">
+          <mdui-icon slot="icon" name="send"></mdui-icon>
+          ثبت نظر
+        </mdui-button>
+      </form>
+    </mdui-card>
+  {% else %}
+    <mdui-card class="comment-login" variant="filled">
+      <mdui-icon name="login"></mdui-icon>
+      <p>برای ثبت نظر ابتدا وارد حساب کاربری خود شوید.</p>
+      <mdui-button href="{% url 'website:login' %}?next={{ request.path|urlencode }}">
+        <mdui-icon slot="icon" name="login"></mdui-icon>
+        ورود به حساب
+      </mdui-button>
+    </mdui-card>
+  {% endif %}
+</section>
 {% endblock %}

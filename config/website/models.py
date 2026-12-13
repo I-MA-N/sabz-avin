@@ -86,3 +86,25 @@ class ProductLike(models.Model):
 
     def __str__(self):
         return f'{self.user} - {self.product}'
+
+
+class ProductComment(models.Model):
+    """A comment written by a logged-in user about a product."""
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name='comments',
+        verbose_name='محصول',
+    )
+    user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='کاربر')
+    body = models.TextField('متن نظر')
+    created_at = models.DateTimeField('تاریخ ثبت', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'نظر محصول'
+        verbose_name_plural = 'نظرات محصولات'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.user} - {self.product}'

@@ -7,8 +7,8 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST, require_http_methods
 
-from .forms import ContactForm, LoginForm, RegisterForm
-from .models import Product, ProductLike
+from .forms import CommentForm, ContactForm, LoginForm, RegisterForm
+from .models import Product, ProductComment, ProductLike
 
 
 def get_liked_product_ids(user):
@@ -49,7 +49,7 @@ def product_list(request):
 
 
 def product_detail(request, pk):
-    """Show a single active product."""
+    """Show a single active product with its comments."""
     product = get_object_or_404(Product, pk=pk, is_active=True)
     return render(
         request,
@@ -57,9 +57,28 @@ def product_detail(request, pk):
         {
             'page': 'products',
             'product': product,
+            'comments': product.comments.select_related('user'),
+            'comment_form': CommentForm(),
             'is_liked': product.pk in get_liked_product_ids(request.user),
         },
     )
+
+
+@login_required
+@require_POST
+def add_comment(request, pk):
+    """Save a comment from the current user for the given product."""
+    product = get_object_or_404(Product, pk=pk, is_active=True)
+    form = CommentForm(request.POST)
+    if form.is_valid():
+        comment = form.save(commit=False)
+        comment.product = product
+        comment.user = request.user
+        comment.save()
+        messages.success(request, 'نظر شما با موفقیت ثبت شد.')
+    else:
+        messages.error(request, 'متن نظر معتبر نیست. لطفاً دوباره تلاش کنید.')
+    return redirect(f'{product.get_absolute_url()}#comments')
 
 
 @login_required

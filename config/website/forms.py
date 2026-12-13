@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
-from .models import ContactMessage
+from .models import ContactMessage, ProductComment
 from .widgets import (
     MduiEmailInput,
     MduiPasswordInput,
@@ -160,3 +160,28 @@ class ContactForm(forms.ModelForm):
         if phone and not phone.replace('+', '').replace('-', '').replace(' ', '').isdigit():
             raise forms.ValidationError('شماره تماس معتبر نیست.')
         return phone
+
+
+class CommentForm(forms.ModelForm):
+    """Form used by logged-in users to write a product comment."""
+
+    class Meta:
+        model = ProductComment
+        fields = ('body',)
+        widgets = {
+            'body': MduiTextarea(attrs={
+                'label': 'نظر شما',
+                'icon': 'chat',
+                'placeholder': 'تجربه خود از این محصول را بنویسید...',
+                'rows': '4',
+                'autosize': 'true',
+                'max-rows': '8',
+                'maxlength': '1000',
+            }),
+        }
+
+    def clean_body(self):
+        body = self.cleaned_data['body'].strip()
+        if len(body) < 3:
+            raise forms.ValidationError('متن نظر باید حداقل ۳ کاراکتر باشد.')
+        return body
