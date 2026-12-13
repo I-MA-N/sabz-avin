@@ -18,10 +18,22 @@
         <span>تومان</span>
         <small>/ {{ product.unit }}</small>
       </div>
-      <span class="product-more">
-        جزئیات
-        <mdui-icon name="arrow_back"></mdui-icon>
-      </span>
+      <div class="product-actions">
+        {% if user.is_authenticated %}
+          <mdui-button-icon
+            class="like-button"
+            icon="{% if product.pk in liked_ids %}favorite{% else %}favorite_border{% endif %}"
+            aria-pressed="{% if product.pk in liked_ids %}true{% else %}false{% endif %}"
+            aria-label="لایک محصول"
+            data-like-url="{% url 'website:like_product' product.pk %}"
+            data-unlike-url="{% url 'website:unlike_product' product.pk %}"
+          ></mdui-button-icon>
+        {% endif %}
+        <span class="product-more">
+          جزئیات
+          <mdui-icon name="arrow_back"></mdui-icon>
+        </span>
+      </div>
     </div>
   </div>
 </mdui-card>

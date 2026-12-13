@@ -34,6 +34,25 @@
       {{ product.description|linebreaks }}
     </div>
 
+    <div class="product-like">
+      {% if user.is_authenticated %}
+        <mdui-button-icon
+          class="like-button"
+          icon="{% if is_liked %}favorite{% else %}favorite_border{% endif %}"
+          aria-pressed="{% if is_liked %}true{% else %}false{% endif %}"
+          aria-label="لایک محصول"
+          data-like-url="{% url 'website:like_product' product.pk %}"
+          data-unlike-url="{% url 'website:unlike_product' product.pk %}"
+        ></mdui-button-icon>
+        <span class="like-label">این محصول را لایک کنید</span>
+      {% else %}
+        <mdui-button variant="text" href="{% url 'website:login' %}?next={{ request.path|urlencode }}">
+          <mdui-icon slot="icon" name="favorite_border"></mdui-icon>
+          برای لایک کردن وارد شوید
+        </mdui-button>
+      {% endif %}
+    </div>
+
     <div class="product-detail-actions">
       <mdui-button href="{% url 'website:contact' %}">
         <mdui-icon slot="icon" name="call"></mdui-icon>

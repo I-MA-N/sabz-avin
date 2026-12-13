@@ -1,12 +1,23 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST, require_http_methods
 
 from .forms import ContactForm, LoginForm, RegisterForm
-from .models import Product
+from .models import Product, ProductLike
+
+
+def get_liked_product_ids(user):
+    """Return the ids of the products the given user has liked."""
+    if not user.is_authenticated:
+        return set()
+    return set(
+        ProductLike.objects.filter(user=user).values_list('product_id', flat=True)
+    )
 
 
 def home(request):
@@ -15,7 +26,11 @@ def home(request):
     return render(
         request,
         'website/home.html',
-        {'page': 'home', 'products': products},
+        {
+            'page': 'home',
+            'products': products,
+            'liked_ids': get_liked_product_ids(request.user),
+        },
     )
 
 
@@ -25,7 +40,11 @@ def product_list(request):
     return render(
         request,
         'website/products.html',
-        {'page': 'products', 'products': products},
+        {
+            'page': 'products',
+            'products': products,
+            'liked_ids': get_liked_product_ids(request.user),
+        },
     )
 
 
@@ -35,8 +54,30 @@ def product_detail(request, pk):
     return render(
         request,
         'website/product_detail.html',
-        {'page': 'products', 'product': product},
+        {
+            'page': 'products',
+            'product': product,
+            'is_liked': product.pk in get_liked_product_ids(request.user),
+        },
     )
+
+
+@login_required
+@require_POST
+def like_product(request, pk):
+    """Add a like from the current user to a product."""
+    product = get_object_or_404(Product, pk=pk, is_active=True)
+    ProductLike.objects.get_or_create(user=request.user, product=product)
+    return JsonResponse({'liked': True})
+
+
+@login_required
+@require_http_methods(['DELETE'])
+def unlike_product(request, pk):
+    """Remove the current user's like from a product."""
+    product = get_object_or_404(Product, pk=pk, is_active=True)
+    ProductLike.objects.filter(user=request.user, product=product).delete()
+    return JsonResponse({'liked': False})
 
 
 def about(request):

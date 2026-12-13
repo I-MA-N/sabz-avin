@@ -711,6 +711,32 @@ mdui-list-item {
   font-size: 16px;
 }
 
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.like-button {
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+
+.like-button[aria-pressed="true"] {
+  color: rgb(var(--mdui-color-error));
+}
+
+.product-like {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.like-label {
+  font-size: 0.85rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+
 .empty-state {
   display: grid;
   justify-items: center;

@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 from django.urls import reverse
 
@@ -64,3 +65,24 @@ class Product(models.Model):
 
     def get_absolute_url(self):
         return reverse('website:product_detail', args=[self.pk])
+
+
+class ProductLike(models.Model):
+    """A single like from a user for a product."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='کاربر')
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name='likes',
+        verbose_name='محصول',
+    )
+    created_at = models.DateTimeField('تاریخ لایک', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'لایک محصول'
+        verbose_name_plural = 'لایک‌های محصولات'
+        unique_together = ('user', 'product')
+
+    def __str__(self):
+        return f'{self.user} - {self.product}'
