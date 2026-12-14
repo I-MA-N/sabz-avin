@@ -190,22 +190,33 @@ class CommentForm(forms.ModelForm):
 class ProfileForm(forms.ModelForm):
     """Editable account details and avatar shown on the profile page."""
 
+    first_name = forms.CharField(
+        label='نام',
+        max_length=150,
+        required=False,
+        widget=MduiTextInput(attrs={
+            'label': 'نام',
+            'icon': 'person',
+            'placeholder': 'مثلاً سارا',
+            'autocomplete': 'given-name',
+        }),
+    )
+    last_name = forms.CharField(
+        label='نام خانوادگی',
+        max_length=150,
+        required=False,
+        widget=MduiTextInput(attrs={
+            'label': 'نام خانوادگی',
+            'icon': 'badge',
+            'placeholder': 'مثلاً محمدی',
+            'autocomplete': 'family-name',
+        }),
+    )
+
     class Meta:
         model = Profile
-        fields = ('first_name', 'last_name', 'phone', 'image')
+        fields = ('phone', 'image')
         widgets = {
-            'first_name': MduiTextInput(attrs={
-                'label': 'نام',
-                'icon': 'person',
-                'placeholder': 'مثلاً سارا',
-                'autocomplete': 'given-name',
-            }),
-            'last_name': MduiTextInput(attrs={
-                'label': 'نام خانوادگی',
-                'icon': 'badge',
-                'placeholder': 'مثلاً محمدی',
-                'autocomplete': 'family-name',
-            }),
             'phone': MduiTextInput(attrs={
                 'label': 'شماره تماس',
                 'icon': 'call',
@@ -219,6 +230,12 @@ class ProfileForm(forms.ModelForm):
             }),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and self.instance.pk:
+            self.fields['first_name'].initial = self.instance.user.first_name
+            self.fields['last_name'].initial = self.instance.user.last_name
+
     def clean_phone(self):
         phone = self.cleaned_data.get('phone', '').strip()
         if phone and not phone.replace('+', '').replace('-', '').replace(' ', '').isdigit():
@@ -230,6 +247,15 @@ class ProfileForm(forms.ModelForm):
         if image and image.size > 2 * 1024 * 1024:
             raise forms.ValidationError('حجم تصویر پروفایل باید کمتر از ۲ مگابایت باشد.')
         return image
+
+    def save(self, commit=True):
+        profile = super().save(commit=commit)
+        if commit:
+            user = profile.user
+            user.first_name = self.cleaned_data['first_name'].strip()
+            user.last_name = self.cleaned_data['last_name'].strip()
+            user.save(update_fields=['first_name', 'last_name'])
+        return profile
 
 
 class CheckoutForm(forms.Form):

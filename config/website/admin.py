@@ -115,7 +115,7 @@ class ProfileInline(admin.StackedInline):
     can_delete = False
     extra = 0
     max_num = 1
-    fields = ('first_name', 'last_name', 'phone', 'image', 'created_at', 'updated_at')
+    fields = ('phone', 'image', 'created_at', 'updated_at')
     readonly_fields = ('created_at', 'updated_at')
 
 
@@ -123,12 +123,10 @@ class ProfileInline(admin.StackedInline):
 class ProfileAdmin(admin.ModelAdmin):
     list_display = ('avatar', 'user', 'full_name', 'phone', 'updated_at')
     list_display_links = ('avatar', 'user')
-    search_fields = ('user__username', 'user__email', 'first_name', 'last_name', 'phone')
+    search_fields = ('user__username', 'user__email', 'user__first_name', 'user__last_name', 'phone')
     readonly_fields = ('avatar_preview', 'created_at', 'updated_at')
     fields = (
         'user',
-        'first_name',
-        'last_name',
         'phone',
         'image',
         'avatar_preview',
@@ -146,14 +144,27 @@ class ProfileAdmin(admin.ModelAdmin):
 
     @admin.display(description='نام کامل')
     def full_name(self, obj):
-        return obj.get_full_name or '—'
+        return obj.user.get_full_name() or '—'
 
 
 class CustomUserAdmin(UserAdmin):
     """User admin with the one-to-one profile shown inline."""
 
     inlines = (ProfileInline,)
-    readonly_fields = ('first_name', 'last_name')
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        Profile.objects.get_or_create(user=obj)
+
+    def change_view(self, request, object_id, form_url='', extra_context=None):
+        if object_id:
+            try:
+                user_exists = User.objects.filter(pk=object_id).exists()
+            except (TypeError, ValueError):
+                user_exists = False
+            if user_exists:
+                Profile.objects.get_or_create(user_id=object_id)
+        return super().change_view(request, object_id, form_url, extra_context)
 
 
 admin.site.unregister(User)

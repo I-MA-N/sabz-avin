@@ -18,12 +18,12 @@
   <mdui-card class="profile-summary" variant="elevated">
     <div class="profile-avatar" id="avatar-preview">
       {% if profile.image %}
-        <img src="{{ profile.image.url }}" alt="{{ profile.get_full_name|default:user.username }}">
+        <img src="{{ profile.image.url }}" alt="{{ user.get_full_name|default:user.username }}">
       {% else %}
         <mdui-icon name="account_circle"></mdui-icon>
       {% endif %}
     </div>
-    <h2>{{ profile.get_full_name|default:user.username }}</h2>
+    <h2>{{ user.get_full_name|default:user.username }}</h2>
     <p class="profile-username">@{{ user.username }}</p>
 
     <ul class="detail-list">

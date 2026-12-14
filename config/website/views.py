@@ -292,6 +292,7 @@ def register(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
+            Profile.objects.get_or_create(user=user)
             login(request, user)
             merge_guest_cart(request)
             messages.success(
@@ -347,13 +348,7 @@ def logout_view(request):
 def dashboard(request):
     """Dashboard page with account details and recent orders."""
     orders = request.user.orders.prefetch_related('items')[:10]
-    profile, _ = Profile.objects.get_or_create(
-        user=request.user,
-        defaults={
-            'first_name': request.user.first_name,
-            'last_name': request.user.last_name,
-        },
-    )
+    profile, _ = Profile.objects.get_or_create(user=request.user)
     return render(
         request,
         'website/dashboard.html',
@@ -364,13 +359,7 @@ def dashboard(request):
 @login_required
 def profile_edit(request):
     """Let the logged-in user edit their profile and upload an avatar."""
-    profile, _ = Profile.objects.get_or_create(
-        user=request.user,
-        defaults={
-            'first_name': request.user.first_name,
-            'last_name': request.user.last_name,
-        },
-    )
+    profile, _ = Profile.objects.get_or_create(user=request.user)
 
     if request.method == 'POST':
         form = ProfileForm(request.POST, request.FILES, instance=profile)

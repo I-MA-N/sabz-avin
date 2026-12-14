@@ -12,8 +12,6 @@ class Profile(models.Model):
         related_name='profile',
         verbose_name='کاربر',
     )
-    first_name = models.CharField('نام', max_length=150, blank=True)
-    last_name = models.CharField('نام خانوادگی', max_length=150, blank=True)
     phone = models.CharField('شماره تماس', max_length=20, blank=True)
     image = models.ImageField('تصویر پروفایل', upload_to='profiles/', blank=True)
     created_at = models.DateTimeField('تاریخ ایجاد', auto_now_add=True)
@@ -24,30 +22,7 @@ class Profile(models.Model):
         verbose_name_plural = 'پروفایل‌ها'
 
     def __str__(self):
-        return self.get_full_name or self.user.username
-
-    @property
-    def get_full_name(self):
-        return f'{self.first_name} {self.last_name}'.strip()
-
-    def save(self, *args, **kwargs):
-        # Profile is the source of truth for names; keep User in sync so the
-        # rest of Django (admin, comments, auth) shows the same values.
-        if self._state.adding and not self.first_name and not self.last_name:
-            self.first_name = self.user.first_name
-            self.last_name = self.user.last_name
-
-        super().save(*args, **kwargs)
-
-        updates = []
-        if self.user.first_name != self.first_name:
-            self.user.first_name = self.first_name
-            updates.append('first_name')
-        if self.user.last_name != self.last_name:
-            self.user.last_name = self.last_name
-            updates.append('last_name')
-        if updates:
-            self.user.save(update_fields=updates)
+        return self.user.get_full_name() or self.user.username
 
 
 class ContactMessage(models.Model):
