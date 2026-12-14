@@ -5,8 +5,8 @@
   clickable
   href="{% url 'website:product_detail' product.pk %}"
 >
-  <div class="product-visual" aria-hidden="true">
-    <mdui-icon name="{{ product.icon }}"></mdui-icon>
+  <div class="product-visual">
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
   </div>
   <div class="product-body">
     <span class="product-category">{{ product.get_category_display }}</span>

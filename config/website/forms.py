@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
-from .models import ContactMessage, Order, ProductComment
+from .models import ContactMessage, Order, ProductComment, Profile
 from .widgets import (
     MduiEmailInput,
     MduiPasswordInput,
@@ -185,6 +185,51 @@ class CommentForm(forms.ModelForm):
         if len(body) < 3:
             raise forms.ValidationError('متن نظر باید حداقل ۳ کاراکتر باشد.')
         return body
+
+
+class ProfileForm(forms.ModelForm):
+    """Editable account details and avatar shown on the profile page."""
+
+    class Meta:
+        model = Profile
+        fields = ('first_name', 'last_name', 'phone', 'image')
+        widgets = {
+            'first_name': MduiTextInput(attrs={
+                'label': 'نام',
+                'icon': 'person',
+                'placeholder': 'مثلاً سارا',
+                'autocomplete': 'given-name',
+            }),
+            'last_name': MduiTextInput(attrs={
+                'label': 'نام خانوادگی',
+                'icon': 'badge',
+                'placeholder': 'مثلاً محمدی',
+                'autocomplete': 'family-name',
+            }),
+            'phone': MduiTextInput(attrs={
+                'label': 'شماره تماس',
+                'icon': 'call',
+                'placeholder': '۰۹۱۲۱۲۳۴۵۶۷',
+                'autocomplete': 'tel',
+                'inputmode': 'tel',
+            }),
+            'image': forms.FileInput(attrs={
+                'accept': 'image/*',
+                'class': 'profile-file-input',
+            }),
+        }
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get('phone', '').strip()
+        if phone and not phone.replace('+', '').replace('-', '').replace(' ', '').isdigit():
+            raise forms.ValidationError('شماره تماس معتبر نیست.')
+        return phone
+
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        if image and image.size > 2 * 1024 * 1024:
+            raise forms.ValidationError('حجم تصویر پروفایل باید کمتر از ۲ مگابایت باشد.')
+        return image
 
 
 class CheckoutForm(forms.Form):

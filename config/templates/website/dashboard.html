@@ -5,13 +5,22 @@
 {% block title %}پنل کاربری{% endblock %}
 
 {% block content %}
-<header class="page-head">
-  <span class="eyebrow">
-    <mdui-icon name="account_circle"></mdui-icon>
-    پنل کاربری
+<header class="page-head dashboard-head">
+  <span class="dashboard-avatar">
+    {% if profile.image %}
+      <img src="{{ profile.image.url }}" alt="{{ profile.get_full_name|default:user.username }}">
+    {% else %}
+      <mdui-icon name="account_circle"></mdui-icon>
+    {% endif %}
   </span>
-  <h1>سلام {{ user.first_name|default:user.username }}!</h1>
-  <p>به حساب کاربری خود در سبزآوین خوش آمدید.</p>
+  <div>
+    <span class="eyebrow">
+      <mdui-icon name="account_circle"></mdui-icon>
+      پنل کاربری
+    </span>
+    <h1>سلام {{ profile.get_full_name|default:user.username }}!</h1>
+    <p>به حساب کاربری خود در سبزآوین خوش آمدید.</p>
+  </div>
 </header>
 
 <div class="dashboard-grid">
@@ -20,10 +29,15 @@
     <h2>اطلاعات حساب</h2>
     <ul class="detail-list">
       <li><span>نام کاربری</span><strong>{{ user.username }}</strong></li>
-      <li><span>نام و نام خانوادگی</span><strong>{{ user.get_full_name|default:'ثبت نشده' }}</strong></li>
+      <li><span>نام و نام خانوادگی</span><strong>{{ profile.get_full_name|default:'ثبت نشده' }}</strong></li>
+      <li><span>شماره تماس</span><strong>{{ profile.phone|default:'ثبت نشده' }}</strong></li>
       <li><span>ایمیل</span><strong>{{ user.email|default:'ثبت نشده' }}</strong></li>
       <li><span>تاریخ عضویت</span><strong>{{ user.date_joined|date:'Y/m/d'|persian_digits }}</strong></li>
     </ul>
+    <mdui-button variant="tonal" href="{% url 'website:profile' %}">
+      <mdui-icon slot="icon" name="manage_accounts"></mdui-icon>
+      ویرایش پروفایل و تصویر
+    </mdui-button>
   </mdui-card>
 
   <mdui-card class="dashboard-card" variant="outlined">

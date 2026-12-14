@@ -6,8 +6,8 @@
 
 {% block content %}
 <section class="product-detail">
-  <div class="product-detail-visual" aria-hidden="true">
-    <mdui-icon name="{{ product.icon }}"></mdui-icon>
+  <div class="product-detail-visual">
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
   </div>
 
   <div class="product-detail-info">
@@ -89,7 +89,11 @@
         <mdui-card class="comment-card" variant="outlined">
           <div class="comment-meta">
             <span class="comment-author">
-              <mdui-icon name="account_circle"></mdui-icon>
+              {% if comment.user.profile.image %}
+                <img class="comment-avatar" src="{{ comment.user.profile.image.url }}" alt="{{ comment.user.get_full_name|default:comment.user.username }}">
+              {% else %}
+                <mdui-icon name="account_circle"></mdui-icon>
+              {% endif %}
               {{ comment.user.get_full_name|default:comment.user.username }}
             </span>
             <span class="comment-date">{{ comment.created_at|date:'Y/m/d'|persian_digits }}</span>

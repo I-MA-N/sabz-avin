@@ -18,8 +18,8 @@
     <div class="cart-items">
       {% for item in items %}
         <mdui-card class="cart-item" variant="outlined">
-          <a class="cart-item-visual" href="{% url 'website:product_detail' item.product.pk %}" aria-hidden="true">
-            <mdui-icon name="{{ item.product.icon }}"></mdui-icon>
+          <a class="cart-item-visual" href="{% url 'website:product_detail' item.product.pk %}" aria-label="{{ item.product.name }}">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
           </a>
 
           <div class="cart-item-info">

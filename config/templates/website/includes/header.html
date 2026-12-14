@@ -40,6 +40,10 @@
         پنل کاربری
         <mdui-icon slot="icon" name="account_circle"></mdui-icon>
       </mdui-list-item>
+      <mdui-list-item href="{% url 'website:profile' %}" {% if page == 'profile' %}active{% endif %}>
+        ویرایش پروفایل
+        <mdui-icon slot="icon" name="manage_accounts"></mdui-icon>
+      </mdui-list-item>
     {% else %}
       <mdui-list-item href="{% url 'website:login' %}" {% if page == 'login' %}active{% endif %}>
         ورود به سایت
@@ -99,7 +103,13 @@
 
   {% if user.is_authenticated %}
     <mdui-button variant="text" href="{% url 'website:dashboard' %}" class="user-button">
-      <mdui-icon slot="icon" name="account_circle"></mdui-icon>
+      {% if user.profile.image %}
+        <span slot="icon" class="header-avatar">
+          <img src="{{ user.profile.image.url }}" alt="">
+        </span>
+      {% else %}
+        <mdui-icon slot="icon" name="account_circle"></mdui-icon>
+      {% endif %}
       <span class="user-name">{{ user.first_name|default:user.username }}</span>
     </mdui-button>
     <form method="post" action="{% url 'website:logout' %}" class="logout-form">

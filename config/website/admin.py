@@ -1,4 +1,7 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.models import User
+from django.utils.html import format_html
 
 from .models import (
     Cart,
@@ -9,7 +12,20 @@ from .models import (
     Product,
     ProductComment,
     ProductLike,
+    Profile,
 )
+
+
+def render_image(image, size=56):
+    """Return a small HTML preview for an image field."""
+    if not image:
+        return '—'
+    return format_html(
+        '<img src="{}" alt="" style="width:{}px;height:{}px;object-fit:cover;border-radius:8px;">',
+        image.url,
+        size,
+        size,
+    )
 
 
 @admin.register(ContactMessage)
@@ -22,12 +38,34 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'price', 'unit', 'is_active', 'created_at')
+    list_display = ('image_thumbnail', 'name', 'category', 'price', 'unit', 'is_active', 'created_at')
+    list_display_links = ('image_thumbnail', 'name')
     list_filter = ('category', 'is_active', 'created_at')
     search_fields = ('name', 'short_description', 'description')
     list_editable = ('is_active',)
-    readonly_fields = ('created_at', 'updated_at')
+    fields = (
+        'name',
+        'category',
+        'image',
+        'image_preview',
+        'short_description',
+        'description',
+        'price',
+        'unit',
+        'is_active',
+        'created_at',
+        'updated_at',
+    )
+    readonly_fields = ('image_preview', 'created_at', 'updated_at')
     save_on_top = True
+
+    @admin.display(description='تصویر')
+    def image_thumbnail(self, obj):
+        return render_image(obj.image)
+
+    @admin.display(description='پیش‌نمایش تصویر')
+    def image_preview(self, obj):
+        return render_image(obj.image, size=240)
 
 @admin.register(ProductLike)
 class ProductLikeAdmin(admin.ModelAdmin):
@@ -70,3 +108,53 @@ class OrderAdmin(admin.ModelAdmin):
     search_fields = ('user__username', 'discount_code')
     readonly_fields = ('created_at',)
     inlines = (OrderItemInline,)
+
+
+class ProfileInline(admin.StackedInline):
+    model = Profile
+    can_delete = False
+    extra = 0
+    max_num = 1
+    fields = ('first_name', 'last_name', 'phone', 'image', 'created_at', 'updated_at')
+    readonly_fields = ('created_at', 'updated_at')
+
+
+@admin.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ('avatar', 'user', 'full_name', 'phone', 'updated_at')
+    list_display_links = ('avatar', 'user')
+    search_fields = ('user__username', 'user__email', 'first_name', 'last_name', 'phone')
+    readonly_fields = ('avatar_preview', 'created_at', 'updated_at')
+    fields = (
+        'user',
+        'first_name',
+        'last_name',
+        'phone',
+        'image',
+        'avatar_preview',
+        'created_at',
+        'updated_at',
+    )
+
+    @admin.display(description='تصویر')
+    def avatar(self, obj):
+        return render_image(obj.image)
+
+    @admin.display(description='پیش‌نمایش تصویر')
+    def avatar_preview(self, obj):
+        return render_image(obj.image, size=240)
+
+    @admin.display(description='نام کامل')
+    def full_name(self, obj):
+        return obj.get_full_name or '—'
+
+
+class CustomUserAdmin(UserAdmin):
+    """User admin with the one-to-one profile shown inline."""
+
+    inlines = (ProfileInline,)
+    readonly_fields = ('first_name', 'last_name')
+
+
+admin.site.unregister(User)
+admin.site.register(User, CustomUserAdmin)

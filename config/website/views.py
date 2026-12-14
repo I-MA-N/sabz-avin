@@ -18,8 +18,16 @@ from .cart import (
     remove_product_from_cart,
     update_cart_quantity,
 )
-from .forms import CheckoutForm, CommentForm, ContactForm, DiscountForm, LoginForm, RegisterForm
-from .models import Order, OrderItem, Product, ProductComment, ProductLike
+from .forms import (
+    CheckoutForm,
+    CommentForm,
+    ContactForm,
+    DiscountForm,
+    LoginForm,
+    ProfileForm,
+    RegisterForm,
+)
+from .models import Order, OrderItem, Product, ProductComment, ProductLike, Profile
 
 
 def get_liked_product_ids(user):
@@ -68,7 +76,7 @@ def product_detail(request, pk):
         {
             'page': 'products',
             'product': product,
-            'comments': product.comments.select_related('user'),
+            'comments': product.comments.select_related('user', 'user__profile'),
             'comment_form': CommentForm(),
             'is_liked': product.pk in get_liked_product_ids(request.user),
         },
@@ -339,8 +347,43 @@ def logout_view(request):
 def dashboard(request):
     """Dashboard page with account details and recent orders."""
     orders = request.user.orders.prefetch_related('items')[:10]
+    profile, _ = Profile.objects.get_or_create(
+        user=request.user,
+        defaults={
+            'first_name': request.user.first_name,
+            'last_name': request.user.last_name,
+        },
+    )
     return render(
         request,
         'website/dashboard.html',
-        {'page': 'dashboard', 'orders': orders},
+        {'page': 'dashboard', 'orders': orders, 'profile': profile},
+    )
+
+
+@login_required
+def profile_edit(request):
+    """Let the logged-in user edit their profile and upload an avatar."""
+    profile, _ = Profile.objects.get_or_create(
+        user=request.user,
+        defaults={
+            'first_name': request.user.first_name,
+            'last_name': request.user.last_name,
+        },
+    )
+
+    if request.method == 'POST':
+        form = ProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'اطلاعات پروفایل شما با موفقیت به‌روزرسانی شد.')
+            return redirect('website:profile')
+        messages.error(request, 'لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید.')
+    else:
+        form = ProfileForm(instance=profile)
+
+    return render(
+        request,
+        'website/profile.html',
+        {'page': 'profile', 'form': form, 'profile': profile},
     )
