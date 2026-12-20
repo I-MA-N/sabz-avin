@@ -52,12 +52,6 @@ class SiteSettingAdminForm(forms.ModelForm):
             raise ValidationError('رنگ باید به صورت کد هگز شش‌رقمی مانند #6750A4 وارد شود.')
         return value
 
-    def clean_font_family(self):
-        value = self.cleaned_data['font_family'].strip()
-        if not re.fullmatch(r'[\w\s.\-]+', value, re.UNICODE):
-            raise ValidationError('نام قلم فقط می‌تواند شامل حروف، ارقام، فاصله، نقطه و خط تیره باشد.')
-        return value
-
 
 @admin.register(SiteSetting)
 class SiteSettingAdmin(admin.ModelAdmin):

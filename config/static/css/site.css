@@ -6,6 +6,7 @@
   --site-max: 1180px;
   --site-radius: 1.5rem;
   --site-gap: 1.5rem;
+  --site-font-family: "Vazirmatn", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, sans-serif;
 }
 
 * {
@@ -19,7 +20,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Vazirmatn", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--site-font-family);
   line-height: 1.8;
   color: rgb(var(--mdui-color-on-background));
   background:

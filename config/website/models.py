@@ -6,6 +6,13 @@ from django.urls import reverse
 class SiteSetting(models.Model):
     """Singleton site-wide branding and theme settings."""
 
+    class FontFamily(models.TextChoices):
+        VAZIRMATN = 'Vazirmatn', 'وزیرمتن'
+        LALEZAR = 'Lalezar', 'لاله‌زار'
+        MARKAZI_TEXT = 'Markazi Text', 'مرکزی'
+        NOTO_SANS_ARABIC = 'Noto Sans Arabic', 'نوتو سنس عربی'
+        NOTO_NASKH_ARABIC = 'Noto Naskh Arabic', 'نوتو نسخ عربی'
+
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     site_name = models.CharField(max_length=150)
     site_slogan = models.CharField(max_length=250, blank=True)
@@ -13,7 +20,11 @@ class SiteSetting(models.Model):
     favicon = models.ImageField(upload_to='site/', blank=True)
     primary_color = models.CharField(max_length=7, default='#6750A4')
     secondary_color = models.CharField(max_length=7, default='#625B71')
-    font_family = models.CharField(max_length=100, default='Vazirmatn')
+    font_family = models.CharField(
+        max_length=100,
+        choices=FontFamily.choices,
+        default=FontFamily.VAZIRMATN,
+    )
 
     class Meta:
         constraints = [

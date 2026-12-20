@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="mdui-custom-color-scheme-brand"{% if site_settings %} data-primary-color="{{ site_settings.primary_color }}" data-secondary-color="{{ site_settings.secondary_color }}"{% endif %}>
+<html lang="fa" dir="rtl" class="mdui-custom-color-scheme-brand" style="--site-font-family: '{{ site_font_family|default:"Vazirmatn" }}', 'Vazirmatn', sans-serif;"{% if site_settings %} data-primary-color="{{ site_settings.primary_color }}" data-secondary-color="{{ site_settings.secondary_color }}"{% endif %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,12 +16,18 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
   {% endif %}
 
+  {% if site_font_url %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ site_font_url }}">
+  {% endif %}
+
   <link rel="stylesheet" href="{% static 'mdui.css' %}">
   <link rel="stylesheet" href="{% static 'css/theme.css' %}">
   <link rel="stylesheet" href="{% static 'icon.css' %}">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
-<body{% if site_settings and site_settings.font_family %} style="font-family: '{{ site_settings.font_family }}', 'Vazirmatn', sans-serif;"{% endif %}>
+<body>
   <form hidden>{% csrf_token %}</form>
 
   {% include 'website/includes/header.html' %}
