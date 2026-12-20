@@ -1,4 +1,5 @@
 {% load site_tags %}
+{% with site_name=site_settings.site_name|default:"سبزآوین" %}
 <mdui-navigation-drawer
   id="site-drawer"
   placement="right"
@@ -8,11 +9,17 @@
 >
   <div class="drawer-head">
     <span class="drawer-logo">
-      <mdui-icon name="local_florist"></mdui-icon>
+      {% if site_settings.logo %}
+        <img src="{{ site_settings.logo.url }}" alt="">
+      {% else %}
+        <mdui-icon name="local_florist"></mdui-icon>
+      {% endif %}
     </span>
     <div class="drawer-brand-text">
-      <strong>سبزآوین</strong>
-      <span>گل و گیاهان دارویی</span>
+      <strong>{{ site_name }}</strong>
+      {% if site_settings.site_slogan %}
+        <span>{{ site_settings.site_slogan }}</span>
+      {% endif %}
     </div>
   </div>
 
@@ -69,7 +76,7 @@
         </mdui-button>
       </form>
     {% else %}
-      <p class="drawer-greeting">به سبزآوین خوش آمدید</p>
+      <p class="drawer-greeting">به {{ site_name }} خوش آمدید</p>
       <mdui-button href="{% url 'website:register' %}" full-width>
         <mdui-icon slot="icon" name="person_add"></mdui-icon>
         ساخت حساب کاربری
@@ -82,8 +89,12 @@
   <mdui-button-icon data-open-drawer class="menu-toggle" icon="menu" aria-label="باز کردن منو"></mdui-button-icon>
 
   <a class="brand" href="{% url 'website:home' %}">
-    <mdui-icon name="local_florist"></mdui-icon>
-    <span>سبزآوین</span>
+    {% if site_settings.logo %}
+      <img class="brand-logo" src="{{ site_settings.logo.url }}" alt="">
+    {% else %}
+      <mdui-icon name="local_florist"></mdui-icon>
+    {% endif %}
+    <span>{{ site_name }}</span>
   </a>
 
   <div class="bar-spacer"></div>
@@ -127,3 +138,4 @@
     </mdui-button>
   {% endif %}
 </mdui-top-app-bar>
+{% endwith %}

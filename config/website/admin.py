@@ -1,6 +1,10 @@
+import re
+
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 from django.utils.html import format_html
 
 from .models import (
@@ -13,6 +17,7 @@ from .models import (
     ProductComment,
     ProductLike,
     Profile,
+    SiteSetting,
 )
 
 
@@ -26,6 +31,53 @@ def render_image(image, size=56):
         size,
         size,
     )
+
+
+class SiteSettingAdminForm(forms.ModelForm):
+    """Validate CSS values before they reach the storefront theme."""
+
+    class Meta:
+        model = SiteSetting
+        fields = '__all__'
+
+    def clean_primary_color(self):
+        return self._clean_hex_color('primary_color')
+
+    def clean_secondary_color(self):
+        return self._clean_hex_color('secondary_color')
+
+    def _clean_hex_color(self, field_name):
+        value = self.cleaned_data[field_name].strip()
+        if not re.fullmatch(r'#[0-9A-Fa-f]{6}', value):
+            raise ValidationError('رنگ باید به صورت کد هگز شش‌رقمی مانند #6750A4 وارد شود.')
+        return value
+
+    def clean_font_family(self):
+        value = self.cleaned_data['font_family'].strip()
+        if not re.fullmatch(r'[\w\s.\-]+', value, re.UNICODE):
+            raise ValidationError('نام قلم فقط می‌تواند شامل حروف، ارقام، فاصله، نقطه و خط تیره باشد.')
+        return value
+
+
+@admin.register(SiteSetting)
+class SiteSettingAdmin(admin.ModelAdmin):
+    form = SiteSettingAdminForm
+    list_display = ('site_name', 'primary_color', 'secondary_color', 'font_family')
+    fields = (
+        'site_name',
+        'site_slogan',
+        'logo',
+        'favicon',
+        'primary_color',
+        'secondary_color',
+        'font_family',
+    )
+
+    def has_add_permission(self, request):
+        return not SiteSetting.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(ContactMessage)
@@ -121,8 +173,8 @@ class ProfileInline(admin.StackedInline):
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ('avatar', 'user', 'full_name', 'phone', 'updated_at')
-    list_display_links = ('avatar', 'user')
+    list_display = ('user', 'full_name', 'phone', 'updated_at')
+    list_display_links = ('user', 'phone')
     search_fields = ('user__username', 'user__email', 'user__first_name', 'user__last_name', 'phone')
     readonly_fields = ('avatar_preview', 'created_at', 'updated_at')
     fields = (

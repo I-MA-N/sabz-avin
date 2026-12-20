@@ -6,7 +6,7 @@
 {% block content %}
 <section class="about-intro">
   <div class="about-copy">
-    <span class="section-eyebrow">درباره سبزآوین</span>
+    <span class="section-eyebrow">درباره {{ site_settings.site_name|default:"سبزآوین" }}</span>
     <h1>گیاهی که به دست شما می‌رسد، مسیر کوتاهی آمده است.</h1>
     <p class="about-lead">
       از سال ۱۳۹۶ گل و گیاهان دارویی را مستقیم از باغ‌داران و کشاورزان ایران
@@ -34,7 +34,7 @@
   <div class="about-seal" aria-hidden="true">
     <span class="about-seal-ring"></span>
     <mdui-icon name="local_florist"></mdui-icon>
-    <strong>سبزآوین</strong>
+    <strong>{{ site_settings.site_name|default:"سبزآوین" }}</strong>
     <span>طبیعت، بی‌واسطه</span>
   </div>
 </section>

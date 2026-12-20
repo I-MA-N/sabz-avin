@@ -1,23 +1,27 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="mdui-custom-color-scheme-brand">
+<html lang="fa" dir="rtl" class="mdui-custom-color-scheme-brand"{% if site_settings %} data-primary-color="{{ site_settings.primary_color }}" data-secondary-color="{{ site_settings.secondary_color }}"{% endif %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="سبزآوین؛ فروشگاه گل و گیاهان دارویی با تأمین مستقیم از مزرعه، فروش عمده و خرده و قیمت‌های پایین‌تر از بازار.">
-  <title>{% block title %}سبزآوین{% endblock %} | گل و گیاهان دارویی</title>
+  <meta name="description" content="{% if site_settings and site_settings.site_slogan %}{{ site_settings.site_name }}؛ {{ site_settings.site_slogan }}{% else %}سبزآوین؛ فروشگاه گل و گیاهان دارویی با تأمین مستقیم از مزرعه، فروش عمده و خرده و قیمت‌های پایین‌تر از بازار.{% endif %}">
+  <title>{% block title %}{{ site_settings.site_name|default:"سبزآوین" }}{% endblock %} | {{ site_settings.site_slogan|default:"گل و گیاهان دارویی" }}</title>
 
-  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
-  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
-  <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
+  {% if site_settings and site_settings.favicon %}
+    <link rel="icon" href="{{ site_settings.favicon.url }}">
+  {% else %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
+  {% endif %}
 
   <link rel="stylesheet" href="{% static 'mdui.css' %}">
   <link rel="stylesheet" href="{% static 'css/theme.css' %}">
   <link rel="stylesheet" href="{% static 'icon.css' %}">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
-<body>
+<body{% if site_settings and site_settings.font_family %} style="font-family: '{{ site_settings.font_family }}', 'Vazirmatn', sans-serif;"{% endif %}>
   <form hidden>{% csrf_token %}</form>
 
   {% include 'website/includes/header.html' %}
@@ -30,6 +34,7 @@
   {% include 'website/includes/footer.html' %}
 
   <script src="{% static 'mdui.global.js' %}"></script>
+  <script src="{% static 'js/site-theme.js' %}"></script>
   <script>
     const siteDrawer = document.getElementById('site-drawer');
     document.querySelectorAll('[data-open-drawer]').forEach(function (button) {

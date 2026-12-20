@@ -1,10 +1,18 @@
 <footer class="site-footer">
+  {% with site_name=site_settings.site_name|default:"سبزآوین" %}
   <div class="footer-inner">
     <div class="footer-col footer-brand">
       <div class="brand brand-footer">
-        <mdui-icon name="local_florist"></mdui-icon>
-        <span>سبزآوین</span>
+        {% if site_settings.logo %}
+          <img class="brand-logo" src="{{ site_settings.logo.url }}" alt="">
+        {% else %}
+          <mdui-icon name="local_florist"></mdui-icon>
+        {% endif %}
+        <span>{{ site_name }}</span>
       </div>
+      {% if site_settings.site_slogan %}
+        <p class="footer-slogan">{{ site_settings.site_slogan }}</p>
+      {% endif %}
       <p>
         فروشگاه تخصصی گل و گیاهان دارویی؛ با تأمین مستقیم از مزرعه و باغ،
         بدون واسطه و با قیمتی منصفانه برای خریداران عمده و خرده.
@@ -48,11 +56,12 @@
   <mdui-divider></mdui-divider>
 
   <div class="footer-bottom">
-    <p>© ۱۴۰۵ سبزآوین — تمامی حقوق محفوظ است.</p>
+    <p>© ۱۴۰۵ {{ site_name }} — تمامی حقوق محفوظ است.</p>
     <a class="footer-github" href="https://github.com/I-MA-N" target="_blank" rel="noopener">
       <mdui-icon name="code"></mdui-icon>
       github.com/I-MA-N
     </a>
     <p class="footer-note">ساخته‌شده با Django و mdui</p>
   </div>
+  {% endwith %}
 </footer>

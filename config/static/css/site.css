@@ -81,6 +81,14 @@ mdui-list-item {
   color: rgb(var(--mdui-color-primary));
 }
 
+.brand-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .bar-spacer {
   flex: 1;
 }
@@ -186,6 +194,14 @@ mdui-list-item {
   flex: 0 0 auto;
   font-size: 26px;
   line-height: 1;
+}
+
+.drawer-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
 }
 
 .drawer-brand-text {
@@ -2099,6 +2115,13 @@ mdui-list-item {
 
 .footer-brand .brand {
   margin: 0 0 0.75rem;
+}
+
+.footer-brand .footer-slogan {
+  margin-bottom: 0.5rem;
+  color: rgb(var(--mdui-color-primary));
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .footer-brand p {
